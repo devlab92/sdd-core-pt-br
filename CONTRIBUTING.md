@@ -1,49 +1,51 @@
-# Contributing to sdd-core
+# Contribuindo com o sdd-core
 
-Thanks for helping improve sdd-core. This project **practices what it preaches** — contributions
-follow the same protocol the framework enforces.
+Obrigado por ajudar a melhorar o sdd-core. Este projeto **pratica o que prega** —
+contribuições seguem o mesmo protocolo que o framework impõe.
 
 ## Workflow
 
-1. **Open an issue first** for anything beyond a typo (use the templates in `.github/ISSUE_TEMPLATE/`).
-2. **Branch** from `main`: `feat/<slug>`, `fix/<slug>`, or `docs/<slug>`.
-3. **Write a plan** for non-trivial changes (`plans/_TEMPLATE.plan.md`) and get it approved
-   before implementing — yes, we dogfood the Quality Gate.
-4. **Commit** using [Conventional Commits](#commit-format).
-5. **Update docs + CHANGELOG** as part of the change (Post-Task Protocol).
-6. **Open a PR** using the checklist in `.github/PULL_REQUEST_TEMPLATE.md`.
+1. **Abra uma issue primeiro** para qualquer coisa além de um typo (use os templates em
+   `.github/ISSUE_TEMPLATE/`).
+2. **Crie uma branch** a partir de `main`: `feat/<slug>`, `fix/<slug>`, ou `docs/<slug>`.
+3. **Escreva um plano** para mudanças não-triviais (`plans/_TEMPLATE.plan.md`) e consiga
+   aprovação antes de implementar — sim, nós dogfoodamos o Quality Gate.
+4. **Commit** usando [Conventional Commits](#formato-de-commit).
+5. **Atualize docs + CHANGELOG** como parte da mudança (Protocolo Pós-Tarefa).
+6. **Abra um PR** usando o checklist em `.github/PULL_REQUEST_TEMPLATE.md`.
 
-## Commit format
+## Formato de commit
 
 ```
 type(scope): subject
 ```
-`feat` → minor · `fix`/`chore`/`refactor`/`perf` → patch · `feat!` or `BREAKING CHANGE:` → major.
-Full table: [`sdd_summary/31_version_history.md`](sdd_summary/31_version_history.md).
+`feat` → minor · `fix`/`chore`/`refactor`/`perf` → patch · `feat!` ou `BREAKING CHANGE:` → major.
+Tabela completa: [`sdd_summary/31_version_history.md`](sdd_summary/31_version_history.md).
 
-## Branching strategy
+## Estratégia de branches
 
-- `main` — always releasable.
-- Short-lived feature/fix branches → PR → squash merge.
+- `main` — sempre lançável (releasable).
+- Branches de feature/fix de vida curta → PR → squash merge.
 
-## Requirements before requesting review
+## Requisitos antes de pedir revisão
 
-- [ ] Change follows `CODING_PHILOSOPHY.md` (4 layers).
-- [ ] `AGENTS.md` remains the single source of truth (mirrors not duplicated).
-- [ ] Markdown links are valid (relative paths resolve).
-- [ ] Docs and `CHANGELOG.md` updated.
-- [ ] Conventional commit messages.
+- [ ] A mudança segue `CODING_PHILOSOPHY.md` (4 camadas).
+- [ ] `AGENTS.md` permanece a fonte única de verdade (espelhos não duplicados).
+- [ ] Links Markdown são válidos (caminhos relativos resolvem).
+- [ ] Docs e `CHANGELOG.md` atualizados.
+- [ ] Mensagens de commit no padrão conventional.
 
-## Local hooks (optional but recommended)
+## Hooks locais (opcional, mas recomendado)
 
-For projects that install sdd-core, we recommend **Husky + commitlint + lint-staged**:
+Para projetos que instalam o sdd-core, recomendamos **Husky + commitlint + lint-staged**:
 ```bash
 npm i -D husky @commitlint/{cli,config-conventional} lint-staged
 npx husky init
 echo 'npx --no -- commitlint --edit "$1"' > .husky/commit-msg
 ```
-See `BOOTSTRAP_PROMPT.md` for setup guidance tailored to the detected stack.
+Veja `BOOTSTRAP_PROMPT.md` para orientação de setup adaptada à stack detectada.
 
-## Code of conduct
+## Código de conduta
 
-Be kind, be precise, assume good faith. Use `they/them` when a contributor's pronouns are unknown.
+Seja gentil, seja preciso, presuma boa fé. Use `they/them` (ou equivalente neutro em
+português) quando os pronomes de um contribuidor forem desconhecidos.

@@ -1,32 +1,33 @@
-# 23_infra_troubleshooting.md — Incident Log
+# 23_infra_troubleshooting.md — Log de Incidentes
 
-> A structured record of infrastructure and operational incidents, so the same fire is never
-> fought twice. Every incident follows **Symptom → Cause → Fix → Prevention**.
+> Um registro estruturado de incidentes de infraestrutura e operação, para que o mesmo
+> incêndio nunca seja combatido duas vezes. Todo incidente segue
+> **Sintoma → Causa → Solução → Prevenção**.
 >
-> **Append only.** Newest at the top.
+> **Só acrescente.** Mais recente no topo.
 
 ---
 
-## Entry template
+## Template de entrada
 
 ```markdown
-### YYYY-MM-DD — <short incident title>
-**Severity:** low | medium | high | critical
-**Symptom:** what was observed (errors, metrics, user reports).
-**Cause:** the confirmed root cause (not the guess).
-**Fix:** the exact steps/commands that resolved it.
-**Prevention:** the change that stops it recurring (alert, test, guardrail, doc).
+### AAAA-MM-DD — <título curto do incidente>
+**Severidade:** baixa | média | alta | crítica
+**Sintoma:** o que foi observado (erros, métricas, relatos de usuários).
+**Causa:** a causa raiz confirmada (não o palpite).
+**Solução:** os passos/comandos exatos que resolveram.
+**Prevenção:** a mudança que evita a recorrência (alerta, teste, guardrail, doc).
 ```
 
 ---
 
 ## Log
 
-<!-- New incidents go here, newest first. -->
+<!-- Novos incidentes entram aqui, mais recentes primeiro. -->
 
-### YYYY-MM-DD — (example) Template entry
-**Severity:** low
-**Symptom:** _describe what you saw._
-**Cause:** _the confirmed root cause._
-**Fix:** _the exact resolution._
-**Prevention:** _what now prevents recurrence._
+### AAAA-MM-DD — (exemplo) Entrada de template
+**Severidade:** baixa
+**Sintoma:** _descreva o que você viu._
+**Causa:** _a causa raiz confirmada._
+**Solução:** _a resolução exata._
+**Prevenção:** _o que agora previne a recorrência._

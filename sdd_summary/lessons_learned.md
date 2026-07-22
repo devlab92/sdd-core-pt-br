@@ -1,33 +1,35 @@
-# lessons_learned.md — Auto-Learning Memory
+# lessons_learned.md — Memória de Auto-Aprendizado
 
-> The project's cross-session memory. The AI **appends** here whenever it learns something
-> that a future session would waste tokens rediscovering: a library quirk, an anti-pattern
-> that bit us, a project-specific convention, a decision and its reasoning.
+> A memória entre sessões do projeto. A IA **acrescenta** aqui sempre que aprende algo que
+> uma sessão futura desperdiçaria tokens redescobrindo: uma peculiaridade de biblioteca,
+> um anti-padrão que já causou dor, uma convenção específica do projeto, uma decisão e
+> seu raciocínio.
 >
-> **Append only. Never delete.** Newest at the top.
+> **Só acrescente. Nunca apague.** Mais recente no topo.
 
 ---
 
-## How to write an entry
+## Como escrever uma entrada
 
 ```markdown
-### YYYY-MM-DD — <short title>
-**Category:** pattern | anti-pattern | quirk | decision
-**Context:** what we were doing.
-**Lesson:** the takeaway, stated as a rule for next time.
-**Evidence:** `file:line` or command output that proves it.
+### AAAA-MM-DD — <título curto>
+**Categoria:** padrão | anti-padrão | peculiaridade | decisão
+**Contexto:** o que estávamos fazendo.
+**Lição:** o aprendizado, formulado como regra para a próxima vez.
+**Evidência:** `arquivo:linha` ou saída de comando que comprova.
 ```
 
-Keep entries short. One lesson per entry. Link related docs with `[[doc_name]]`.
+Mantenha as entradas curtas. Uma lição por entrada. Ligue docs relacionados com `[[nome_doc]]`.
 
 ---
 
 ## Log
 
-<!-- New entries go here, newest first. -->
+<!-- Novas entradas entram aqui, mais recentes primeiro. -->
 
-### YYYY-MM-DD — (example) Seed entry
-**Category:** decision
-**Context:** Bootstrapped sdd-core into this project.
-**Lesson:** The knowledge base is loaded index-first; keep feature docs under ~200 lines.
-**Evidence:** [[00_index.md]]
+### AAAA-MM-DD — (exemplo) Entrada semente
+**Categoria:** decisão
+**Contexto:** Bootstrap do sdd-core neste projeto.
+**Lição:** A base de conhecimento é carregada pelo índice primeiro; mantenha docs de
+feature abaixo de ~200 linhas.
+**Evidência:** [[00_index.md]]

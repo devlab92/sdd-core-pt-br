@@ -3,31 +3,36 @@ name: ai-spec-writing
 description: Optional skill for projects that build AI/LLM features. Guides prompt architecture, tool/function design, evals, and guardrails. Use only when the project ships AI-powered functionality.
 ---
 
-# Skill: AI Spec Writing (optional)
+# Skill: AI Spec Writing (opcional)
 
-> Load this **only** for projects that build AI/LLM-powered features. It adds prompt- and
-> agent-architecture discipline on top of the normal spec.
+> Carregue isto **somente** para projetos que constroem features com IA/LLM. Adiciona
+> disciplina de arquitetura de prompt e de agente por cima da spec normal.
 
-## When it applies
-The project ships: a chatbot/assistant, RAG, an agent/tool-runner, an LLM-as-judge, content
-generation, classification/extraction over natural language, or similar.
+## Quando se aplica
+O projeto entrega: um chatbot/assistente, RAG, um agente/tool-runner, um LLM-as-judge,
+geração de conteúdo, classificação/extração sobre linguagem natural, ou similar.
 
-## Extra spec sections (add to the 6-element spec)
+## Seções extras de spec (adicionar à spec de 6 elementos)
 
-1. **Task definition** — the exact job the model does, with 2–3 input→output examples.
-2. **Prompt architecture** — system vs. user roles; where instructions, context, and data go.
-   Keep instructions stable and cacheable; put volatile data last.
-3. **Tools / functions** — for each: name, purpose, typed input schema, output shape, failure mode.
-4. **Context strategy** — what's retrieved/loaded, ordering, and the token budget.
-5. **Guardrails** — refusal conditions, input/output validation, PII handling, injection defense.
-6. **Evaluation** — a small eval set with expected outputs; how regressions are caught.
+1. **Definição da tarefa** — o trabalho exato que o modelo faz, com 2–3 exemplos de entrada→saída.
+2. **Arquitetura de prompt** — papéis system vs. user; onde instruções, contexto e dados vão.
+   Mantenha as instruções estáveis e cacheáveis; coloque dados voláteis por último.
+3. **Tools / functions** — para cada uma: nome, propósito, schema de input tipado, formato de
+   saída, modo de falha.
+4. **Estratégia de contexto** — o que é recuperado/carregado, a ordem, e o orçamento de tokens.
+5. **Guardrails** — condições de recusa, validação de input/output, tratamento de PII, defesa
+   contra injection.
+6. **Avaliação** — um conjunto pequeno de avaliação com saídas esperadas; como regressões são
+   detectadas.
 
-## Principles
-- **Deterministic scaffolding, probabilistic core.** Validate/parse model output; never trust it raw.
-- **Fail closed.** On low confidence or invalid output, degrade safely — don't guess.
-- **Version prompts** like code; record changes in `lessons_learned.md`.
-- **Measure before tuning.** No prompt change without an eval to prove it helped.
+## Princípios
+- **Andaime determinístico, núcleo probabilístico.** Valide/parseie a saída do modelo; nunca
+  confie nela crua.
+- **Falhe fechado.** Em baixa confiança ou saída inválida, degrade com segurança — não adivinhe.
+- **Versione prompts** como código; registre mudanças em `lessons_learned.md`.
+- **Meça antes de ajustar.** Nenhuma mudança de prompt sem uma avaliação que prove que ajudou.
 
-## Provider notes
-Model IDs, pricing, context limits, and caching differ per provider — confirm against current
-provider docs rather than from memory before committing to a model or budget.
+## Notas sobre provedores
+IDs de modelo, preços, limites de contexto e caching diferem por provedor — confirme na
+documentação atual do provedor em vez de confiar na memória antes de se comprometer com um
+modelo ou orçamento.

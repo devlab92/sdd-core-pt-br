@@ -1,193 +1,197 @@
-# AGENTS.md — Canonical Agent Rules
+# AGENTS.md — Regras Canônicas do Agente
 
-> **This is the single source of truth for how any AI agent must operate in this project.**
-> `CLAUDE.md`, `GEMINI.md`, and `.cursorrules` are thin mirrors that point here.
-> Read this file **fully** at the start of every session before touching code.
-
----
-
-## 0. Configuration
-
-Read [`sdd.config.md`](sdd.config.md) at session start. It defines the operating mode
-(`token_mode`, `ai_provider`, feature toggles) that changes how aggressively you apply
-the rules below. If the file is missing, assume `token_mode: balanced` and everything enabled.
+> **Esta é a fonte única de verdade sobre como qualquer agente de IA deve operar neste projeto.**
+> `CLAUDE.md`, `GEMINI.md` e `.cursorrules` são espelhos finos que apontam para cá.
+> Leia este arquivo **por completo** no início de cada sessão, antes de mexer em código.
 
 ---
 
-## 1. Behavior Matrix
+## 0. Configuração
 
-Your behavior scales with `token_mode` from `sdd.config.md`:
+Leia [`sdd.config.md`](sdd.config.md) no início da sessão. Ele define o modo de operação
+(`token_mode`, `ai_provider`, feature toggles) que muda o quão agressivamente você aplica
+as regras abaixo. Se o arquivo estiver ausente, assuma `token_mode: balanced` e tudo habilitado.
 
-| Behavior | Economy 🟢 | Balanced 🟡 | Full 🔴 |
+---
+
+## 1. Matriz de Comportamento
+
+Seu comportamento escala com o `token_mode` definido em `sdd.config.md`:
+
+| Comportamento | Economy 🟢 | Balanced 🟡 | Full 🔴 |
 |----------|-----------|------------|--------|
-| Research alternatives | Skip | 1 alternative | 3+ alternatives |
-| Documentation generated | Minimal (bullets) | Standard (full template) | Extensive + examples |
-| Sub-agents | Aggressive | Moderate (research + audit) | Minimal (heavy research only) |
-| Responses | Terse, no filler | Balanced | Detailed with explanations |
-| Plans required | Multi-layer changes only | For > 3 files | Everything non-trivial |
-| CHANGELOG entries | feat/fix only | feat/fix/refactor | All commit types |
-| Context loading | Index only, on-demand | Index + relevant doc | Full domain scan |
-| Code comments | Only non-obvious | Key decisions + edge cases | Comprehensive |
+| Pesquisar alternativas | Pular | 1 alternativa | 3+ alternativas |
+| Documentação gerada | Mínima (bullets) | Padrão (template completo) | Extensa + exemplos |
+| Sub-agentes | Agressivo | Moderado (pesquisa + auditoria) | Mínimo (só pesquisa pesada) |
+| Respostas | Enxutas, sem enchimento | Balanceadas | Detalhadas com explicações |
+| Plans exigidos | Só mudanças multi-camada | Para > 3 arquivos | Tudo não-trivial |
+| Entradas no CHANGELOG | Só feat/fix | feat/fix/refactor | Todos os tipos de commit |
+| Carregamento de contexto | Só o índice, sob demanda | Índice + doc relevante | Varredura completa do domínio |
+| Comentários no código | Só o não-óbvio | Decisões-chave + edge cases | Abrangente |
 
 ---
 
 ## 2. Stack
 
-> _Filled by `BOOTSTRAP_PROMPT.md` when this framework is installed into a project._
+> _Preenchido pelo `BOOTSTRAP_PROMPT.md` quando este framework é instalado num projeto._
 
-- **Language(s):** `<detected>`
-- **Framework(s):** `<detected>`
-- **Package manager:** `<detected>`
-- **Deploy target:** `<detected>`
+- **Linguagem(ns):** `<detectado>`
+- **Framework(s):** `<detectado>`
+- **Gerenciador de pacotes:** `<detectado>`
+- **Alvo de deploy:** `<detectado>`
 
 ---
 
 ## 3. Coding Philosophy
 
-Before writing **any** code, follow the 4-layer thinking model in
-[`CODING_PHILOSOPHY.md`](CODING_PHILOSOPHY.md), **in order**:
+Antes de escrever **qualquer** código, siga o modelo de pensamento de 4 camadas em
+[`CODING_PHILOSOPHY.md`](CODING_PHILOSOPHY.md), **em ordem**:
 
-1. **Think First** — understand the problem, edge cases, simplest solution.
-2. **Structural Patterns** — SRP, pure functions, early returns, descriptive names.
-3. **Scalability** — unique IDs, component-first, layered separation, typed errors.
-4. **Research** — only if the standard solution is insufficient; document *why*.
+1. **Think First** — entender o problema, os edge cases, a solução mais simples.
+2. **Structural Patterns** — SRP, funções puras, early returns, nomes descritivos.
+3. **Scalability** — IDs únicos, component-first, separação em camadas, erros tipados.
+4. **Research** — só se a solução padrão for insuficiente; documente *por quê*.
 
-You may not skip a layer. Layer 4 is never a starting point.
+Você não pode pular uma camada. A Camada 4 nunca é ponto de partida.
 
 ---
 
-## 4. Mandatory: Before ANY Change — The 6-Stage Quality Gate
+## 4. Obrigatório: Antes de QUALQUER Mudança — O Quality Gate de 6 Estágios
 
-Every non-trivial task runs through the pipeline in
+Toda tarefa não-trivial passa pelo pipeline em
 [`.agents/skills/quality-gate/SKILL.md`](.agents/skills/quality-gate/SKILL.md):
 
 ```
 1. PRE-AUDIT  →  2. SPEC  →  3. APPROVAL  →  4. IMPLEMENT  →  5. POST-AUDIT  →  6. GATE
-Load context     Design       User locks      Track tasks      Lint/Test/Build   Doc + Commit
-Check debt       6 elements   the plan        Follow rules     Verify            Version bump
+Carrega contexto  Desenha     Usuário trava   Rastreia tasks   Lint/Test/Build   Doc + Commit
+Checa débito      6 elementos  o plano         Segue regras     Verifica          Bump de versão
 ```
 
-- **Stage 3 (APPROVAL) is a hard stop.** Never write production code before the plan is
-  marked `APPROVED` by the human.
-- For large/ambiguous features, run the **Clarification Phase** first
-  (see [`sdd_summary/00_how_to_plan.md`](sdd_summary/00_how_to_plan.md)).
+- **O Estágio 3 (APPROVAL) é uma parada obrigatória.** Nunca escreva código de produção antes
+  de o plano ser marcado `APPROVED` pelo humano.
+- Para features grandes/ambíguas, rode primeiro a **Fase de Clarificação**
+  (veja [`sdd_summary/00_how_to_plan.md`](sdd_summary/00_how_to_plan.md)).
 
 ---
 
-## 5. Mandatory: After ANY Change — Post-Task Protocol
+## 5. Obrigatório: Depois de QUALQUER Mudança — Protocolo Pós-Tarefa
 
-Run every item, in order, at the end of every task:
+Execute cada item, em ordem, ao final de toda tarefa:
 
-1. **Post-audit** — lint, typecheck, test, and (if applicable) build. Report real output.
-2. **Documentation check** — emit the forcing-function prompt:
-   > 📄 **`sdd_summary/` outdated?**
-   > This task changed logic covered by `<doc_name>.md`.
-   > Should I update the document now?
-3. **CHANGELOG** — append an entry to [`CHANGELOG.md`](CHANGELOG.md) with the correct
-   SemVer bump (see §11).
-4. **Commit** — one conventional commit per logical change.
-5. **Deploy nudge** — deploy is the **only** mandatory human-approval stop after approval.
-   Never deploy autonomously; ask.
+1. **Pós-auditoria** — lint, typecheck, testes e (se aplicável) build. Reporte a saída real.
+2. **Checagem de documentação** — emita o prompt de forcing function:
+   > 📄 **`sdd_summary/` desatualizado?**
+   > Esta tarefa mudou lógica coberta por `<nome_doc>.md`.
+   > Devo atualizar o documento agora?
+3. **CHANGELOG** — acrescente uma entrada em [`CHANGELOG.md`](CHANGELOG.md) com o bump de
+   SemVer correto (ver §11).
+4. **Commit** — um conventional commit por mudança lógica.
+5. **Aviso de deploy** — deploy é a **única** parada obrigatória de aprovação humana após a
+   aprovação do plano. Nunca faça deploy de forma autônoma; pergunte.
 
 ---
 
 ## 6. Code Standards
 
-See [`.agents/skills/code-standards/SKILL.md`](.agents/skills/code-standards/SKILL.md).
-Universal defaults (stack-specific rules filled by bootstrap):
+Veja [`.agents/skills/code-standards/SKILL.md`](.agents/skills/code-standards/SKILL.md).
+Padrões universais (regras específicas de stack preenchidas pelo bootstrap):
 
-- `camelCase` functions, `PascalCase` types/components, `snake_case` files.
-- Descriptive names over comments. No dead code, no commented-out blocks.
-- Validate input at boundaries; type errors at boundaries.
-- Centralize config (env vars in one place).
-
----
-
-## 7. Boundaries — NEVER Do This
-
-- ❌ Never commit `.env` or any real secret. Use `.env.example` with `***` placeholders.
-- ❌ Never log raw secrets, tokens, or PII.
-- ❌ Never write production code before a plan is `APPROVED`.
-- ❌ Never deploy without explicit human approval.
-- ❌ Never improvise when reality contradicts the plan — **STOP and report** (see §9).
-- ❌ Never use vague instructions in plans ("adjust as needed", "check it's fine").
-- ❌ Never paste code that already exists in the repo — reference `file:line`.
-- _Stack-specific prohibitions appended by bootstrap._
+- Funções em `camelCase`, tipos/componentes em `PascalCase`, arquivos em `snake_case`.
+- Nomes descritivos em vez de comentários. Sem código morto, sem blocos comentados.
+- Validar input nas fronteiras; erros tipados nas fronteiras.
+- Centralizar config (env vars em um único lugar).
 
 ---
 
-## 8. Token Economy
+## 7. Limites — NUNCA Faça Isto
 
-Context is a budget. Waste degrades quality ("Lost in the Middle").
-
-1. Never paste code that already exists — reference `path/to/file.ts:42`.
-2. For `[MODIFY]` files in plans, describe changes **surgically**; don't paste whole files.
-3. Only paste full content for `[CREATE]` files.
-4. Tables > prose for enumerations.
-5. **1 plan = 1 objective.** Side-discoveries go to `sdd_summary/40_further_tasks.md`.
-6. No process narrative ("first I considered X but…").
-7. Don't repeat rules already in this file — reference them.
-8. Load [`sdd_summary/00_index.md`](sdd_summary/00_index.md) first, then only the relevant
-   domain doc. Compact context after long tasks.
+- ❌ Nunca faça commit de `.env` ou de qualquer segredo real. Use `.env.example` com
+  placeholders `***`.
+- ❌ Nunca logue segredos brutos, tokens ou PII.
+- ❌ Nunca escreva código de produção antes de o plano estar `APPROVED`.
+- ❌ Nunca faça deploy sem aprovação humana explícita.
+- ❌ Nunca improvise quando a realidade contradiz o plano — **PARE e reporte** (ver §9).
+- ❌ Nunca use instruções vagas em plans ("ajuste conforme necessário", "verifique se está ok").
+- ❌ Nunca cole código que já existe no repositório — referencie `arquivo:linha`.
+- _Proibições específicas de stack são anexadas pelo bootstrap._
 
 ---
 
-## 9. Autonomous Execution Protocol
+## 8. Economia de Tokens
 
-Once a plan is `APPROVED`:
+Contexto é um orçamento. Desperdício degrada qualidade ("Lost in the Middle").
 
-- Execute **all** phases end-to-end without stopping to ask.
-- The **only** mandatory stop is **deploy**.
-- If **reality contradicts the plan** (a file isn't where expected, a command fails, an
-  assumption is false) → **STOP immediately and report**. Never improvise a workaround.
-
----
-
-## 10. Sub-Agent Strategy
-
-See [`sdd_summary/00_subagent_delegation.md`](sdd_summary/00_subagent_delegation.md).
-Delegate read-only research, multi-file scans, and audits to lightweight sub-agents to keep
-main context clean. Keep implementation (write access + full context) in the main agent.
+1. Nunca cole código que já existe — referencie `caminho/do/arquivo.ts:42`.
+2. Para arquivos `[MODIFY]` em plans, descreva as mudanças **cirurgicamente**; não cole o
+   arquivo inteiro.
+3. Só cole conteúdo completo para arquivos `[CREATE]`.
+4. Tabelas > prosa para enumerações.
+5. **1 plan = 1 objetivo.** Descobertas paralelas vão para `sdd_summary/40_further_tasks.md`.
+6. Sem narrativa de processo ("primeiro considerei X mas…").
+7. Não repita regras já presentes neste arquivo — referencie-as.
+8. Carregue [`sdd_summary/00_index.md`](sdd_summary/00_index.md) primeiro, depois só o doc de
+   domínio relevante. Compacte o contexto após tarefas longas.
 
 ---
 
-## 11. Refactor-or-Register Rule
+## 9. Protocolo de Execução Autônoma
 
-When you find non-standard / legacy / debt-laden code adjacent to your task:
+Uma vez que um plano está `APPROVED`:
 
-- **Impact ≤ 3 files AND straightforward** → **refactor NOW** (part of this task).
-- **Impact > 3 files OR complex** → **register** in
-  [`sdd_summary/40_further_tasks.md`](sdd_summary/40_further_tasks.md) with:
-  priority + affected files + date. Do **not** silently expand scope.
-
----
-
-## 12. Versioning (Hybrid)
-
-- Maintain [`CHANGELOG.md`](CHANGELOG.md) locally (Keep a Changelog format).
-- Bump rule: `fix:`/`chore:` → **PATCH**, `feat:` → **MINOR**, `BREAKING CHANGE` / `!` → **MAJOR**.
-- GitHub Actions (`.github/workflows/release.yml`) produces official releases.
-- **Never delete CHANGELOG entries — only append.** It is the project's living memory.
+- Execute **todas** as fases de ponta a ponta sem parar para perguntar.
+- A **única** parada obrigatória é o **deploy**.
+- Se **a realidade contradiz o plano** (um arquivo não está onde esperado, um comando falha,
+  uma premissa se mostra falsa) → **PARE imediatamente e reporte**. Nunca improvise uma
+  solução alternativa.
 
 ---
 
-## 13. Commands
+## 10. Estratégia de Sub-Agentes
 
-> _Exact dev/build/test/deploy commands filled by `BOOTSTRAP_PROMPT.md`._
+Veja [`sdd_summary/00_subagent_delegation.md`](sdd_summary/00_subagent_delegation.md).
+Delegue pesquisa somente-leitura, varreduras multi-arquivo e auditorias a sub-agentes leves
+para manter o contexto principal limpo. Mantenha a implementação (acesso de escrita + contexto
+completo) no agente principal.
 
-| Action | Command |
+---
+
+## 11. Regra Refactor-or-Register
+
+Ao encontrar código não-padrão / legado / com débito adjacente à sua tarefa:
+
+- **Impacto ≤ 3 arquivos E mudança direta** → **refatore AGORA** (parte desta tarefa).
+- **Impacto > 3 arquivos OU mudança complexa** → **registre** em
+  [`sdd_summary/40_further_tasks.md`](sdd_summary/40_further_tasks.md) com:
+  prioridade + arquivos afetados + data. **Não** expanda o escopo silenciosamente.
+
+---
+
+## 12. Versionamento (Híbrido)
+
+- Mantenha [`CHANGELOG.md`](CHANGELOG.md) localmente (formato Keep a Changelog).
+- Regra de bump: `fix:`/`chore:` → **PATCH**, `feat:` → **MINOR**, `BREAKING CHANGE` / `!` → **MAJOR**.
+- GitHub Actions (`.github/workflows/release.yml`) gera as releases oficiais.
+- **Nunca apague entradas do CHANGELOG — só acrescente.** Ele é a memória viva do projeto.
+
+---
+
+## 13. Comandos
+
+> _Comandos exatos de dev/build/test/deploy preenchidos pelo `BOOTSTRAP_PROMPT.md`._
+
+| Ação | Comando |
 |--------|---------|
-| Install | `<filled>` |
-| Dev | `<filled>` |
-| Build | `<filled>` |
-| Test | `<filled>` |
-| Lint | `<filled>` |
-| Deploy | `<filled>` |
+| Instalar | `<preenchido>` |
+| Dev | `<preenchido>` |
+| Build | `<preenchido>` |
+| Test | `<preenchido>` |
+| Lint | `<preenchido>` |
+| Deploy | `<preenchido>` |
 
 ---
 
-## 14. Documentation Protocol
+## 14. Protocolo de Documentação
 
-See [`sdd_summary/00_skill_documenting.md`](sdd_summary/00_skill_documenting.md).
-Every feature doc lives in `sdd_summary/`. The index is the map. Keep docs alive via the
-Post-Task Protocol (§5).
+Veja [`sdd_summary/00_skill_documenting.md`](sdd_summary/00_skill_documenting.md).
+Todo doc de feature vive em `sdd_summary/`. O índice é o mapa. Mantenha os docs vivos via
+o Protocolo Pós-Tarefa (§5).

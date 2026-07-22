@@ -1,56 +1,57 @@
 # DESIGN.md — Design System
 
 <!--
-  TEMPLATE. Bootstrap copies this to DESIGN.md and fills the brackets when
-  design_system: true. Delete sections that don't apply. Skip entirely for backend-only projects.
+  TEMPLATE. O bootstrap copia isto para DESIGN.md e preenche os colchetes quando
+  design_system: true. Apague seções que não se aplicam. Pule inteiramente para
+  projetos apenas back-end.
 -->
 
-> The single source of truth for how this product looks and feels. Every UI decision defers here.
-> Pairs with the pre-delivery gate in `sdd_summary/44_frontend_checklist.md`.
+> A fonte única de verdade sobre como este produto parece e se sente. Toda decisão de UI
+> se reporta aqui. Faz par com o gate pré-entrega em `sdd_summary/44_frontend_checklist.md`.
 
 ---
 
-## 1. Principles
-- **Component library first, inline code never** (CODING_PHILOSOPHY Layer 3).
-- **Semantic tokens over raw values** — never hard-code a color or spacing.
-- **Accessible by default** — WCAG AA is the floor, not a feature.
+## 1. Princípios
+- **Biblioteca de componentes primeiro, código inline nunca** (CODING_PHILOSOPHY Camada 3).
+- **Tokens semânticos em vez de valores crus** — nunca hard-code uma cor ou espaçamento.
+- **Acessível por padrão** — WCAG AA é o piso, não um recurso opcional.
 
-## 2. Semantic tokens
-_Define intent, not appearance. Map tokens → theme values in one place._
+## 2. Tokens semânticos
+_Defina intenção, não aparência. Mapeie tokens → valores de tema em um único lugar._
 
-| Token | Purpose | Light | Dark |
+| Token | Propósito | Claro | Escuro |
 |-------|---------|-------|------|
-| `--color-bg` | Page background | `<hex>` | `<hex>` |
-| `--color-surface` | Cards, panels | `<hex>` | `<hex>` |
-| `--color-text` | Primary text | `<hex>` | `<hex>` |
-| `--color-text-muted` | Secondary text | `<hex>` | `<hex>` |
-| `--color-primary` | Primary action | `<hex>` | `<hex>` |
-| `--color-danger` | Destructive | `<hex>` | `<hex>` |
-| `--color-border` | Dividers | `<hex>` | `<hex>` |
+| `--color-bg` | Fundo da página | `<hex>` | `<hex>` |
+| `--color-surface` | Cards, painéis | `<hex>` | `<hex>` |
+| `--color-text` | Texto primário | `<hex>` | `<hex>` |
+| `--color-text-muted` | Texto secundário | `<hex>` | `<hex>` |
+| `--color-primary` | Ação primária | `<hex>` | `<hex>` |
+| `--color-danger` | Destrutivo | `<hex>` | `<hex>` |
+| `--color-border` | Divisores | `<hex>` | `<hex>` |
 
-## 3. Scales
-- **Spacing:** `4, 8, 12, 16, 24, 32, 48, 64` (px) — use the scale, never arbitrary values.
-- **Radius:** `sm 4 · md 8 · lg 16 · full 9999`.
-- **Type:** `xs 12 · sm 14 · base 16 · lg 18 · xl 24 · 2xl 32`. Line-height ≥ 1.4 for body.
+## 3. Escalas
+- **Espaçamento:** `4, 8, 12, 16, 24, 32, 48, 64` (px) — use a escala, nunca valores arbitrários.
+- **Raio:** `sm 4 · md 8 · lg 16 · full 9999`.
+- **Tipografia:** `xs 12 · sm 14 · base 16 · lg 18 · xl 24 · 2xl 32`. Line-height ≥ 1.4 para corpo de texto.
 
-## 4. Theme architecture
-- Tokens defined on `:root`; dark theme via `@media (prefers-color-scheme: dark)` **and**
-  an explicit `[data-theme]` override that wins in both directions.
-- Components read **only** tokens — never a raw hex or px literal.
+## 4. Arquitetura de tema
+- Tokens definidos em `:root`; tema escuro via `@media (prefers-color-scheme: dark)` **e**
+  um override explícito `[data-theme]` que prevalece nos dois sentidos.
+- Componentes leem **somente** tokens — nunca um hex ou px literal.
 
-## 5. Accessibility (WCAG AA)
-- Text contrast ≥ **4.5:1** (≥ **3:1** large text & UI components).
-- Full keyboard operability; visible focus rings.
-- Labels on all inputs; `alt` on images; accessible names on icon buttons.
-- Respect `prefers-reduced-motion`.
+## 5. Acessibilidade (WCAG AA)
+- Contraste de texto ≥ **4.5:1** (≥ **3:1** para texto grande e componentes de UI).
+- Total operabilidade por teclado; anéis de foco visíveis.
+- Labels em todos os inputs; `alt` em imagens; nomes acessíveis em botões de ícone.
+- Respeite `prefers-reduced-motion`.
 
-## 6. Component classes (BEM)
-`block__element--modifier`, e.g. `card__title--featured`. Every interactive element gets a
-semantic `id` and BEM class.
+## 6. Classes de componente (BEM)
+`block__element--modifier`, ex.: `card__title--featured`. Todo elemento interativo recebe um
+`id` semântico e uma classe BEM.
 
-## 7. Anti-patterns (never do)
-- ❌ Hard-coded colors/spacing instead of tokens.
-- ❌ New inline component when a library one exists.
-- ❌ Removing focus outlines without a visible replacement.
-- ❌ Color as the only signal of state (add icon/text).
-- ❌ Fixed pixel heights that clip content at larger font sizes.
+## 7. Anti-padrões (nunca faça)
+- ❌ Cores/espaçamentos hard-coded em vez de tokens.
+- ❌ Novo componente inline quando já existe um na biblioteca.
+- ❌ Remover contornos de foco sem um substituto visível.
+- ❌ Cor como único sinal de estado (adicione ícone/texto).
+- ❌ Alturas fixas em pixels que cortam conteúdo em tamanhos de fonte maiores.

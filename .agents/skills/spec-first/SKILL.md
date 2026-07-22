@@ -5,39 +5,40 @@ description: Enforces writing a 6-element specification before implementation �
 
 # Skill: Spec-First
 
-> No production code without a spec. A spec is the contract that makes autonomous execution safe.
-> This is Stage 2 of the `quality-gate`.
+> Nenhum código de produção sem uma spec. Uma spec é o contrato que torna a execução
+> autônoma segura. Este é o Estágio 2 do `quality-gate`.
 
-## The 6 elements
+## Os 6 elementos
 
-Every spec (plan) contains exactly these, in order:
+Toda spec (plano) contém exatamente estes, em ordem:
 
-1. **Outcomes** — what "done" looks like, in observable/testable terms.
-2. **Scope** — what's **in**, and explicitly what's **out**.
-3. **Constraints** — tech, compatibility, time, non-negotiables.
-4. **Decisions** — choices made + rejected alternatives + *why* (per `CODING_PHILOSOPHY.md` L4).
-5. **Tasks** — ordered, atomic steps. Tag each file `[CREATE]` / `[MODIFY]` / `[DELETE]`.
-6. **Verification** — automated (exact commands + expected output) and manual checks.
+1. **Outcomes** — como é o "pronto", em termos observáveis/testáveis.
+2. **Scope** — o que está **dentro**, e explicitamente o que está **fora**.
+3. **Constraints** — tecnologia, compatibilidade, tempo, inegociáveis.
+4. **Decisions** — escolhas feitas + alternativas rejeitadas + *o porquê* (conforme
+   `CODING_PHILOSOPHY.md` Camada 4).
+5. **Tasks** — passos ordenados e atômicos. Marque cada arquivo `[CREATE]` / `[MODIFY]` / `[DELETE]`.
+6. **Verification** — automatizada (comandos exatos + saída esperada) e checagens manuais.
 
-Use the template at `plans/_TEMPLATE.plan.md`.
+Use o template em `plans/_TEMPLATE.plan.md`.
 
-## The "Dumbest AI" test (must pass before Approval)
+## O teste da "IA Mais Burra" (deve passar antes da Approval)
 
-> Could an AI that has never seen this project execute this spec without asking anything?
+> Uma IA que nunca viu este projeto conseguiria executar esta spec sem perguntar nada?
 
-- ✅ Exact commands with absolute paths.
-- ✅ Exact names: files, branches, env vars, secrets.
-- ✅ Expected output for every verification step.
-- ✅ Failure handling for every risky step.
-- ❌ No "adjust as needed" / "check it's fine".
+- ✅ Comandos exatos com caminhos absolutos.
+- ✅ Nomes exatos: arquivos, branches, env vars, segredos.
+- ✅ Saída esperada para cada passo de verificação.
+- ✅ Tratamento de falha para cada passo arriscado.
+- ❌ Nada de "ajuste conforme necessário" / "verifique se está ok".
 
-## Token discipline in specs
+## Disciplina de tokens em specs
 
-- `[MODIFY]` → describe changes surgically; never paste whole files.
-- `[CREATE]` → full content is fine.
-- Reference existing code as `file:line`. Tables over prose. 1 spec = 1 objective.
+- `[MODIFY]` → descreva as mudanças cirurgicamente; nunca cole arquivos inteiros.
+- `[CREATE]` → conteúdo completo é aceitável.
+- Referencie código existente como `arquivo:linha`. Tabelas em vez de prosa. 1 spec = 1 objetivo.
 
-## Clarification first (large/ambiguous features)
+## Clarificação primeiro (features grandes/ambíguas)
 
-If more than one reasonable approach exists, or a human should decide a trade-off, write
-`plans/active/<feature>.clarification.md` and resolve the questions **before** the spec.
+Se existir mais de uma abordagem razoável, ou se um humano deveria decidir um trade-off,
+escreva `plans/active/<feature>.clarification.md` e resolva as perguntas **antes** da spec.

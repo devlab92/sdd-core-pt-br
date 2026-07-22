@@ -2,11 +2,11 @@
 
 # 🧭 sdd-core
 
-**A drop-in operating system for AI-assisted development.**
+**Um sistema operacional plug-and-play para desenvolvimento assistido por IA.**
 
-Spec-Driven Development · Agent Orchestration · Auto-Learning Memory · Token Economy
+Spec-Driven Development · Orquestração de Agentes · Memória Auto-Aprendiz · Economia de Tokens
 
-_Stack-agnostic · Provider-agnostic · One paste to activate_
+_Agnóstico de stack · Agnóstico de provedor · Uma colada para ativar_
 
 ![status](https://img.shields.io/badge/status-active-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
@@ -17,171 +17,173 @@ _Stack-agnostic · Provider-agnostic · One paste to activate_
 
 ---
 
-## What is this?
+## O que é isto?
 
-`sdd-core` is a small set of Markdown files you drop into the root of **any** project. From that
-moment, **every AI agent** that touches the repo — Claude, Gemini, Cursor, Copilot, or a local
-model — reads the same rules and is forced to follow the **same order of thinking** and the **same
-quality pipeline**, every time.
+`sdd-core` é um pequeno conjunto de arquivos Markdown que você coloca na raiz de **qualquer**
+projeto. A partir desse momento, **todo agente de IA** que toca o repositório — Claude,
+Gemini, Cursor, Copilot ou um modelo local — lê as mesmas regras e é obrigado a seguir a
+**mesma ordem de pensamento** e o **mesmo pipeline de qualidade**, sempre.
 
-It's not a library and it has no runtime. It's the **culture and guardrails** that turn an AI from
-an improvising code generator into a disciplined engineer.
+Não é uma biblioteca e não tem runtime. É a **cultura e os guardrails** que transformam uma
+IA de um gerador de código improvisador em um engenheiro disciplinado.
 
-## The problem it solves
+## O problema que resolve
 
-Coding with AI fails in three predictable ways. sdd-core installs a mechanism against each:
+Codar com IA falha de três formas previsíveis. O sdd-core instala um mecanismo contra cada uma:
 
-| Chronic failure | The mechanism that stops it |
+| Falha crônica | O mecanismo que a impede |
 |-----------------|-----------------------------|
-| 🧩 **AI improvises** decisions a human should make | **Clarification Phase** + a hard **Approval** stop before any code |
-| 📉 **Documentation rots** within weeks | **Forcing function** after every task: `📄 sdd_summary/ outdated?` |
-| 🕳️ **Tech debt grows invisibly** | **Refactor-or-Register** rule with a hard threshold (≤3 files fix now, else register) |
+| 🧩 **IA improvisa** decisões que um humano deveria tomar | **Fase de Clarificação** + uma parada obrigatória de **Approval** antes de qualquer código |
+| 📉 **Documentação apodrece** em semanas | **Forcing function** após toda tarefa: `📄 sdd_summary/ desatualizado?` |
+| 🕳️ **Dívida técnica cresce invisível** | Regra **Refactor-or-Register** com um limite rígido (≤3 arquivos conserte agora, senão registre) |
 
-## The two engines
+## Os dois motores
 
-### 1. The 4-Layer Thinking Model — *what to think, in order*
-Every agent thinks in this sequence before writing code (never skipping, never starting at 4):
+### 1. O Modelo de Pensamento de 4 Camadas — *o que pensar, em ordem*
+Todo agente pensa nesta sequência antes de escrever código (nunca pulando, nunca começando na 4):
 
 ```
 1. THINK FIRST   →   2. STRUCTURE   →   3. SCALE   →   4. RESEARCH
-   problem &            SRP, pure          IDs, components   standard first;
-   edge cases           functions,         first, layered    alternatives only
-   simplest sol.        early returns      separation        if justified
+   problema &           SRP, funções       IDs, componentes  padrão primeiro;
+   edge cases           puras,             primeiro,         alternativas só
+   solução mais         early returns      separação em      se justificado
+   simples                                 camadas
 ```
 → [`CODING_PHILOSOPHY.md`](CODING_PHILOSOPHY.md)
 
-### 2. The 6-Stage Quality Gate — *how to execute, safely*
-Every non-trivial change flows through this pipeline. **Approval** and **Deploy** are the only two
-hard stops; everything between runs autonomously.
+### 2. O Quality Gate de 6 Estágios — *como executar, com segurança*
+Toda mudança não-trivial flui por este pipeline. **Approval** e **Deploy** são as únicas duas
+paradas obrigatórias; tudo entre elas roda de forma autônoma.
 
 ```
 1 PRE-AUDIT → 2 SPEC → 3 APPROVAL 🔒 → 4 IMPLEMENT → 5 POST-AUDIT → 6 GATE
-load context   design    human locks     track tasks    lint/test      doc + CHANGELOG
-check debt     6 elems    the plan        follow rules   verify build   + commit + version
+carrega ctx    desenha   humano trava    rastreia tasks  lint/test      doc + CHANGELOG
+checa débito   6 elems   o plano         segue regras    verifica build  + commit + versão
 ```
 → [`.agents/skills/quality-gate/SKILL.md`](.agents/skills/quality-gate/SKILL.md)
 
 ---
 
-## Quickstart
+## Início rápido
 
 ```bash
-# 1. Get the files into your project root (new or existing)
-#    Option A — as a template: click "Use this template" on GitHub
-#    Option B — copy the files in manually
-#    Option C — degit (no git history):
-npx degit your-github-handle/sdd-core ./my-project
+# 1. Traga os arquivos para a raiz do seu projeto (novo ou existente)
+#    Opção A — como template: clique em "Use this template" no GitHub
+#    Opção B — copie os arquivos manualmente
+#    Opção C — degit (sem histórico git):
+npx degit devlab92/sdd-core-ptbr ./meu-projeto
 
-# 2. Open your AI coding session (Claude Code / Cursor / Gemini / ...)
+# 2. Abra sua sessão de IA para código (Claude Code / Cursor / Gemini / ...)
 
-# 3. Paste the contents of BOOTSTRAP_PROMPT.md as your first message
+# 3. Cole o conteúdo de BOOTSTRAP_PROMPT.md como sua primeira mensagem
 ```
 
-The AI then:
-1. Reads the framework, 2. detects your stack, 3. interviews you, 4. shows a setup plan for
-**your approval**, 5. customizes everything, 6. creates initial docs and the first commit.
+A IA então:
+1. lê o framework, 2. detecta sua stack, 3. te entrevista, 4. mostra um plano de setup para
+**sua aprovação**, 5. customiza tudo, 6. cria os docs iniciais e o primeiro commit.
 
 → [`BOOTSTRAP_PROMPT.md`](BOOTSTRAP_PROMPT.md)
 
 ---
 
-## How it's organized — 3 layers
+## Como é organizado — 3 camadas
 
 ```
-INTELLIGENCE  (the brain)   AGENTS.md · CODING_PHILOSOPHY.md · sdd.config.md · sdd_summary/
+INTELLIGENCE  (o cérebro)   AGENTS.md · CODING_PHILOSOPHY.md · sdd.config.md · sdd_summary/
      ↓
-SKILLS        (the hands)   .agents/skills/* · plans/
+SKILLS        (as mãos)     .agents/skills/* · plans/
      ↓
-DESIGN SYSTEM (the face)    DESIGN.md.template · 44_frontend_checklist.md   (frontend only)
+DESIGN SYSTEM (o rosto)     DESIGN.md.template · 44_frontend_checklist.md   (só frontend)
 ```
 → [`sdd_summary/00_workflow_guide.md`](sdd_summary/00_workflow_guide.md)
 
-## File map
+## Mapa de arquivos
 
 ```
 sdd-core/
-├── README.md                    ← you are here
-├── AGENTS.md                    ← canonical rules (single source of truth)
-├── CLAUDE.md · GEMINI.md · .cursorrules   ← thin mirrors → AGENTS.md
-├── CODING_PHILOSOPHY.md         ← the 4-layer thinking model
-├── sdd.config.md                ← operating mode (economy | balanced | full)
-├── BOOTSTRAP_PROMPT.md          ← the one-paste activation prompt
-├── CHANGELOG.md                 ← AI-maintained living memory (Keep a Changelog)
-├── DESIGN.md.template           ← universal design-system skeleton
+├── README.md                    ← você está aqui
+├── AGENTS.md                    ← regras canônicas (fonte única de verdade)
+├── CLAUDE.md · GEMINI.md · .cursorrules   ← espelhos finos → AGENTS.md
+├── CODING_PHILOSOPHY.md         ← o modelo de pensamento de 4 camadas
+├── sdd.config.md                ← modo de operação (economy | balanced | full)
+├── BOOTSTRAP_PROMPT.md          ← o prompt de ativação em uma colada
+├── CHANGELOG.md                 ← memória viva mantida pela IA (Keep a Changelog)
+├── DESIGN.md.template           ← esqueleto universal de design system
 │
-├── sdd_summary/                 ← living knowledge base + memory
-│   ├── 00_index.md              ← load this first, always
-│   ├── 00_how_to_plan.md        ← planning, clarification, "dumbest AI" test, autonomy
-│   ├── 00_skill_documenting.md  ← how to keep docs alive
-│   ├── 00_subagent_delegation.md← delegation + context hygiene
-│   ├── 00_workflow_guide.md     ← the 3-layer architecture
-│   ├── lessons_learned.md       ← cross-session auto-learning
+├── sdd_summary/                 ← base de conhecimento viva + memória
+│   ├── 00_index.md              ← carregue isto primeiro, sempre
+│   ├── 00_how_to_plan.md        ← planejamento, clarificação, teste "IA mais burra", autonomia
+│   ├── 00_skill_documenting.md  ← como manter os docs vivos
+│   ├── 00_subagent_delegation.md← delegação + higiene de contexto
+│   ├── 00_workflow_guide.md     ← a arquitetura de 3 camadas
+│   ├── lessons_learned.md       ← auto-aprendizado entre sessões
 │   ├── 23_infra_troubleshooting.md · 31_version_history.md
-│   ├── 40_further_tasks.md      ← tech-debt register
+│   ├── 40_further_tasks.md      ← registro de débito técnico
 │   └── 44_frontend_checklist.md
 │
-├── plans/                       ← execution contracts
+├── plans/                       ← contratos de execução
 │   ├── active/ · done/          ← DRAFT → APPROVED → IN_PROGRESS → DONE
 │   └── _TEMPLATE.plan.md · _TEMPLATE.clarification.md
 │
-├── .agents/skills/              ← the 7 skills
+├── .agents/skills/              ← as 7 skills
 │   ├── quality-gate/ · spec-first/ · code-standards/ · security-check/
-│   ├── subagent-orchestration/ · handoff/ · ai-spec-writing/ (optional)
+│   ├── subagent-orchestration/ · handoff/ · ai-spec-writing/ (opcional)
 │
-├── .github/                     ← CI, release, issue/PR templates, CODEOWNERS, dependabot
+├── .github/                     ← CI, release, templates de issue/PR, CODEOWNERS, dependabot
 │   └── workflows/ci.yml · release.yml
 │
-├── .cursor/rules/               ← file-scoped Cursor rules (token savings)
+├── .cursor/rules/               ← regras do Cursor com escopo por arquivo (economia de tokens)
 ├── .editorconfig · .gitignore · .env.example
 ├── CONTRIBUTING.md · SECURITY.md · LICENSE
 ```
 
 ---
 
-## Configuration — one file, three modes
+## Configuração — um arquivo, três modos
 
-[`sdd.config.md`](sdd.config.md) tunes how the AI behaves. A local 8K model in `economy` mode and
-Claude in `full` mode both produce good results **within their constraints**.
+[`sdd.config.md`](sdd.config.md) ajusta como a IA se comporta. Um modelo local de 8K em modo
+`economy` e o Claude em modo `full` produzem bons resultados **dentro de suas restrições**.
 
-| Behavior | Economy 🟢 | Balanced 🟡 | Full 🔴 |
+| Comportamento | Economy 🟢 | Balanced 🟡 | Full 🔴 |
 |----------|-----------|------------|--------|
-| Research alternatives | Skip | 1 | 3+ |
-| Documentation | Minimal | Standard | Extensive |
-| Sub-agents | Aggressive | Moderate | Minimal |
-| Plans required | Multi-layer only | > 3 files | Everything non-trivial |
-| Responses | Terse | Balanced | Detailed |
+| Pesquisar alternativas | Pular | 1 | 3+ |
+| Documentação | Mínima | Padrão | Extensa |
+| Sub-agentes | Agressivo | Moderado | Mínimo |
+| Plans exigidos | Só multi-camada | > 3 arquivos | Tudo não-trivial |
+| Respostas | Enxutas | Balanceadas | Detalhadas |
 
-## Multi-AI interoperability
+## Interoperabilidade multi-IA
 
-`AGENTS.md` is the **single source of truth**. `CLAUDE.md`, `GEMINI.md`, and `.cursorrules` are thin
-mirrors that point to it — so switching or mixing AI tools never changes the rules.
+`AGENTS.md` é a **fonte única de verdade**. `CLAUDE.md`, `GEMINI.md` e `.cursorrules` são
+espelhos finos que apontam para ele — então trocar ou misturar ferramentas de IA nunca muda
+as regras.
 
-## Versioning
+## Versionamento
 
-Hybrid by design: the AI maintains [`CHANGELOG.md`](CHANGELOG.md) locally after every commit
-(readable memory), and GitHub Actions publishes official releases. Use GitHub or don't — the
-CHANGELOG is always the source of truth.
+Híbrido por design: a IA mantém [`CHANGELOG.md`](CHANGELOG.md) localmente após todo commit
+(memória legível), e o GitHub Actions publica releases oficiais. Use o GitHub ou não — o
+CHANGELOG é sempre a fonte de verdade.
 
 `fix:`/`chore:` → **patch** · `feat:` → **minor** · `BREAKING CHANGE`/`!` → **major**
 
 ---
 
-## FAQ
+## Perguntas frequentes
 
-**Do I need GitHub?** No. Everything works locally; GitHub Actions are optional bonuses.
+**Preciso do GitHub?** Não. Tudo funciona localmente; o GitHub Actions é um bônus opcional.
 
-**Does it lock me to one AI?** No. It's designed for the opposite — consistency *across* AIs.
+**Isso me prende a uma única IA?** Não. Foi desenhado para o oposto — consistência *entre* IAs.
 
-**Isn't ~40 files overwhelming?** The bootstrap creates only what your project needs. A backend-only
-service skips the design system; a provider without sub-agents disables that path.
+**~40 arquivos não é demais?** O bootstrap cria só o que seu projeto precisa. Um serviço
+apenas back-end pula o design system; um provedor sem sub-agentes desabilita esse caminho.
 
-**Can I use it on an existing project?** Yes — bootstrap scans existing code and documents it.
+**Posso usar em um projeto existente?** Sim — o bootstrap escaneia o código existente e o documenta.
 
-## Contributing
+## Contribuindo
 
-sdd-core dogfoods its own process. See [`CONTRIBUTING.md`](CONTRIBUTING.md). Security reports:
-[`SECURITY.md`](SECURITY.md).
+O sdd-core segue seu próprio processo. Veja [`CONTRIBUTING.md`](CONTRIBUTING.md). Relatos de
+segurança: [`SECURITY.md`](SECURITY.md).
 
-## License
+## Licença
 
 [MIT](LICENSE) © 2026 Luiz Augusto Barbieri

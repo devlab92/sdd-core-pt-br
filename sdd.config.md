@@ -1,39 +1,42 @@
 ---
 # ─────────────────────────────────────────────────────────────
-# SDD-Core Configuration
-# The AI reads this file at session start. No dependencies — edit by hand.
+# Configuração do SDD-Core
+# A IA lê este arquivo no início da sessão. Sem dependências — edite manualmente.
 # ─────────────────────────────────────────────────────────────
 token_mode: balanced          # economy | balanced | full
 ai_provider: cloud            # cloud | local | hybrid
-local_model_context: 8000     # context window size in tokens (if local/hybrid)
-auto_changelog: true          # AI appends to CHANGELOG.md after commits
-auto_doc_update: true         # AI runs the "sdd_summary/ outdated?" forcing function
-design_system: true           # false for backend-only projects (skips DESIGN.md)
-subagent_enabled: true        # false if the AI provider has no sub-agent support
-language: pt-BR               # language for conversation / UI
-doc_language: en              # language for documentation files
+local_model_context: 8000     # tamanho da janela de contexto em tokens (se local/híbrido)
+auto_changelog: true          # a IA acrescenta ao CHANGELOG.md após commits
+auto_doc_update: true         # a IA roda a forcing function "sdd_summary/ desatualizado?"
+design_system: true           # false para projetos apenas back-end (pula o DESIGN.md)
+subagent_enabled: true        # false se o provedor de IA não suportar sub-agentes
+language: pt-BR                # idioma da conversa / UI
+doc_language: pt-BR            # idioma dos arquivos de documentação
 ---
 
-# How this file works
+# Como este arquivo funciona
 
-The values above tune the **Behavior Matrix** in [`AGENTS.md`](AGENTS.md#1-behavior-matrix).
-Change them to fit the project and the AI running it.
+Os valores acima ajustam a **Matriz de Comportamento** em [`AGENTS.md`](AGENTS.md#1-matriz-de-comportamento).
+Altere-os para se adequar ao projeto e à IA em uso.
 
 ## `token_mode`
-- **`economy`** 🟢 — Local/cheap models or tight budgets. Terse output, aggressive sub-agent
-  delegation, minimal docs, plans only for multi-layer changes.
-- **`balanced`** 🟡 — The sane default. Full templates, moderate delegation, plans for > 3 files.
-- **`full`** 🔴 — Frontier models, quality over cost. Extensive docs, multiple research
-  alternatives, plans for everything non-trivial.
+- **`economy`** 🟢 — Modelos locais/baratos ou orçamento apertado. Saída enxuta, delegação
+  agressiva a sub-agentes, docs mínimas, plans só para mudanças multi-camada.
+- **`balanced`** 🟡 — O padrão sensato. Templates completos, delegação moderada, plans para
+  > 3 arquivos.
+- **`full`** 🔴 — Modelos de ponta, qualidade acima de custo. Docs extensas, múltiplas
+  alternativas de pesquisa, plans para tudo não-trivial.
 
 ## `ai_provider`
-- **`cloud`** — Claude / Gemini / GPT with large context.
-- **`local`** — Ollama / LM Studio / etc. Pair with a realistic `local_model_context`.
-- **`hybrid`** — Cloud for planning, local for bulk edits (or vice versa).
+- **`cloud`** — Claude / Gemini / GPT com contexto grande.
+- **`local`** — Ollama / LM Studio / etc. Combine com um `local_model_context` realista.
+- **`hybrid`** — Cloud para planejamento, local para edições em massa (ou vice-versa).
 
 ## Feature toggles
-Set to `false` to disable a subsystem the project doesn't need (e.g. `design_system: false`
-for a pure API service, `subagent_enabled: false` for an AI without sub-agent support).
+Defina como `false` para desabilitar um subsistema que o projeto não precisa (ex.:
+`design_system: false` para um serviço puramente API, `subagent_enabled: false` para uma IA
+sem suporte a sub-agentes).
 
-> **Why this matters:** a local 8K model in `economy` mode behaves fundamentally differently
-> from a frontier model in `full` mode — and both produce good results *within their constraints*.
+> **Por que isso importa:** um modelo local de 8K em modo `economy` se comporta de forma
+> fundamentalmente diferente de um modelo de ponta em modo `full` — e ambos produzem bons
+> resultados *dentro de suas restrições*.

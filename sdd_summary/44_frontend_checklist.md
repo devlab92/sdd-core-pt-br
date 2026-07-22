@@ -1,32 +1,32 @@
-# 44_frontend_checklist.md — Pre-Delivery UI Checklist
+# 44_frontend_checklist.md — Checklist de UI Antes da Entrega
 
-> A generic gate to run before calling any UI work "done". Applies when
-> `design_system: true` in [`sdd.config.md`](../sdd.config.md). Extend per project.
-> Pairs with [`DESIGN.md.template`](../DESIGN.md.template).
+> Um gate genérico para rodar antes de considerar qualquer trabalho de UI "pronto". Aplica-se
+> quando `design_system: true` em [`sdd.config.md`](../sdd.config.md). Estenda por projeto.
+> Faz par com [`DESIGN.md.template`](../DESIGN.md.template).
 
 ---
 
-## Structure & reuse
-- [ ] Used an **existing component** or extended the library — no needless inline UI (Layer 3).
-- [ ] Every interactive element has a **semantic `id`** and **BEM class**.
-- [ ] No hard-coded colors/spacing — only **semantic design tokens**.
+## Estrutura & reuso
+- [ ] Usou um **componente existente** ou estendeu a biblioteca — sem UI inline desnecessária (Camada 3).
+- [ ] Todo elemento interativo tem um **`id` semântico** e **classe BEM**.
+- [ ] Sem cores/espaçamentos hard-coded — só **tokens de design semânticos**.
 
-## Accessibility (WCAG AA)
-- [ ] Text contrast ≥ **4.5:1** (≥ **3:1** for large text and UI components).
-- [ ] Fully **keyboard navigable**; visible focus states.
-- [ ] Images have `alt`; icons have accessible labels.
-- [ ] Forms have associated `<label>`s and clear error messaging.
+## Acessibilidade (WCAG AA)
+- [ ] Contraste de texto ≥ **4.5:1** (≥ **3:1** para texto grande e componentes de UI).
+- [ ] Totalmente **navegável por teclado**; estados de foco visíveis.
+- [ ] Imagens têm `alt`; ícones têm rótulos acessíveis.
+- [ ] Formulários têm `<label>`s associados e mensagens de erro claras.
 
-## Responsive & state
-- [ ] Works mobile-first (test at 360px) up through desktop.
-- [ ] Handles **loading**, **empty**, and **error** states — not just the happy path.
-- [ ] No layout shift / content jump on load.
+## Responsividade & estado
+- [ ] Funciona mobile-first (teste em 360px) até desktop.
+- [ ] Trata estados de **carregamento**, **vazio** e **erro** — não só o caminho feliz.
+- [ ] Sem layout shift / salto de conteúdo ao carregar.
 
-## Theming
-- [ ] Correct in **light and dark** themes.
-- [ ] Respects `prefers-color-scheme` and any in-app theme toggle.
+## Tematização
+- [ ] Correto em temas **claro e escuro**.
+- [ ] Respeita `prefers-color-scheme` e qualquer alternador de tema no app.
 
-## Polish
-- [ ] Consistent spacing scale; aligned to the grid.
-- [ ] Transitions are subtle and consistent.
-- [ ] No console errors or warnings.
+## Polimento
+- [ ] Escala de espaçamento consistente; alinhada à grade.
+- [ ] Transições sutis e consistentes.
+- [ ] Sem erros ou avisos no console.

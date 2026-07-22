@@ -5,40 +5,41 @@ description: Stack-agnostic code standards plus the Refactor-or-Register rule fo
 
 # Skill: Code Standards
 
-> Universal standards that apply to every stack. Stack-specific rules are appended by
-> `BOOTSTRAP_PROMPT.md` under `AGENTS.md` §6.
+> Padrões universais que se aplicam a qualquer stack. Regras específicas de stack são
+> anexadas pelo `BOOTSTRAP_PROMPT.md` sob `AGENTS.md` §6.
 
-## Naming
-- `camelCase` — functions, variables.
-- `PascalCase` — types, classes, components.
-- `snake_case` — file names.
-- Descriptive names over comments. Names should carry intent.
+## Nomenclatura
+- `camelCase` — funções, variáveis.
+- `PascalCase` — tipos, classes, componentes.
+- `snake_case` — nomes de arquivo.
+- Nomes descritivos em vez de comentários. Nomes devem carregar intenção.
 
-## Structure (from CODING_PHILOSOPHY Layers 2–3)
-- Single Responsibility per unit. Early returns over deep nesting.
-- Pure functions where possible. DRY, but no premature abstraction.
-- Layered separation: route → controller → service → repository.
-- Validate input at boundaries. Typed errors at boundaries.
-- Centralize config; no scattered magic literals.
+## Estrutura (das Camadas 2–3 do CODING_PHILOSOPHY)
+- Single Responsibility por unidade. Early returns em vez de aninhamento profundo.
+- Funções puras quando possível. DRY, mas sem abstração prematura.
+- Separação em camadas: rota → controller → service → repository.
+- Valide input nas fronteiras. Erros tipados nas fronteiras.
+- Centralize a config; sem literais mágicos espalhados.
 
-## Frontend (when `design_system: true`)
-- **Component library first, inline code never** (Layer 3).
-- Semantic `id` + BEM class on every interactive element.
-- Only semantic design tokens — no hard-coded colors/spacing.
+## Frontend (quando `design_system: true`)
+- **Biblioteca de componentes primeiro, código inline nunca** (Camada 3).
+- `id` semântico + classe BEM em todo elemento interativo.
+- Só tokens de design semânticos — sem cores/espaçamentos hard-coded.
 
-## The Refactor-or-Register Rule
+## A Regra Refactor-or-Register
 
-When you encounter non-standard / legacy / debt-laden code adjacent to your task:
+Ao encontrar código não-padrão / legado / com débito adjacente à sua tarefa:
 
-| Condition | Action |
+| Condição | Ação |
 |-----------|--------|
-| Impact **≤ 3 files** AND change is straightforward | **Refactor NOW** (part of this task) |
-| Impact **> 3 files** OR change is complex | **Register** in `sdd_summary/40_further_tasks.md` |
+| Impacto **≤ 3 arquivos** E mudança é direta | **Refatore AGORA** (parte desta tarefa) |
+| Impacto **> 3 arquivos** OU mudança é complexa | **Registre** em `sdd_summary/40_further_tasks.md` |
 
-A register entry must include: **priority** (P1/P2/P3) + **affected files** + **date**.
+Uma entrada de registro deve incluir: **prioridade** (P1/P2/P3) + **arquivos afetados** + **data**.
 
-> Never silently expand a task's scope. Either fix it cleanly now, or record it and move on.
+> Nunca expanda o escopo de uma tarefa silenciosamente. Ou conserte de forma limpa agora, ou
+> registre e siga em frente.
 
-## Hygiene
-- No dead code, no commented-out blocks, no `console.log`/debug prints left behind.
-- No code duplication of something that already exists — reference and reuse.
+## Higiene
+- Sem código morto, sem blocos comentados, sem `console.log`/prints de debug deixados para trás.
+- Sem duplicação de código de algo que já existe — referencie e reutilize.

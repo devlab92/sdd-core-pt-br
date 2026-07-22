@@ -1,32 +1,33 @@
-# Security Policy
+# Política de Segurança
 
-## Reporting a vulnerability
+## Reportando uma vulnerabilidade
 
-**Do not open a public issue for security vulnerabilities.**
+**Não abra uma issue pública para vulnerabilidades de segurança.**
 
-Report privately via one of:
-- GitHub **Security Advisories** → "Report a vulnerability" (preferred).
-- Email the maintainer listed in `.github/CODEOWNERS`.
+Reporte de forma privada via um destes canais:
+- **Security Advisories** do GitHub → "Report a vulnerability" (preferencial).
+- E-mail para o mantenedor listado em `.github/CODEOWNERS`.
 
-Please include:
-- A description of the issue and its impact.
-- Steps to reproduce (proof of concept if possible).
-- Affected version/commit.
+Por favor inclua:
+- Uma descrição do problema e seu impacto.
+- Passos para reproduzir (prova de conceito, se possível).
+- Versão/commit afetado.
 
-You can expect an acknowledgement within **72 hours** and a status update within **7 days**.
-Please give us a reasonable window to fix before public disclosure.
+Você pode esperar uma confirmação em até **72 horas** e uma atualização de status em até
+**7 dias**. Por favor nos dê uma janela razoável para corrigir antes da divulgação pública.
 
-## Scope
+## Escopo
 
-sdd-core is a documentation/template framework — it ships no runtime service. The most relevant
-risks are in the **CI/CD workflows** (`.github/workflows/`) and in guidance that projects adopt.
+O sdd-core é um framework de documentação/templates — não entrega nenhum serviço em runtime.
+Os riscos mais relevantes estão nos **workflows de CI/CD** (`.github/workflows/`) e nas
+orientações que os projetos adotam.
 
-## Secret-handling rules (enforced by the framework)
+## Regras de tratamento de segredos (impostas pelo framework)
 
-- Never commit `.env` or real secrets — only `.env.example` with `***` placeholders.
-- Never log secrets, tokens, or PII.
-- See [`.agents/skills/security-check/SKILL.md`](.agents/skills/security-check/SKILL.md).
+- Nunca faça commit de `.env` ou segredos reais — só `.env.example` com placeholders `***`.
+- Nunca logue segredos, tokens ou PII.
+- Veja [`.agents/skills/security-check/SKILL.md`](.agents/skills/security-check/SKILL.md).
 
-## Supported versions
+## Versões suportadas
 
-The latest `main` and the most recent tagged release receive security fixes.
+O `main` mais recente e a última release marcada recebem correções de segurança.

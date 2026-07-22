@@ -1,55 +1,55 @@
-# 00_workflow_guide.md — The 3-Layer Architecture
+# 00_workflow_guide.md — A Arquitetura de 3 Camadas
 
-> A map of how sdd-core is organized, so a new agent understands the system in one read.
-> Everything in the framework belongs to one of three layers.
+> Um mapa de como o sdd-core é organizado, para que um novo agente entenda o sistema em
+> uma única leitura. Tudo no framework pertence a uma das três camadas.
 
 ---
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  LAYER 1 — INTELLIGENCE  (the brain: what to think, in order)  │
+│  CAMADA 1 — INTELLIGENCE  (o cérebro: o que pensar, em ordem)  │
 │                                                                │
-│   AGENTS.md ............. canonical rules (single source)      │
-│   CODING_PHILOSOPHY.md .. the 4-layer thinking model           │
-│   sdd.config.md ......... operating mode (economy/balanced/full)│
-│   CLAUDE.md / GEMINI.md / .cursorrules .. thin mirrors → AGENTS │
-│   sdd_summary/ .......... living knowledge base + memory        │
+│   AGENTS.md ............. regras canônicas (fonte única)       │
+│   CODING_PHILOSOPHY.md .. o modelo de pensamento de 4 camadas   │
+│   sdd.config.md ......... modo de operação (economy/balanced/full)│
+│   CLAUDE.md / GEMINI.md / .cursorrules .. espelhos finos → AGENTS │
+│   sdd_summary/ .......... base de conhecimento viva + memória   │
 └──────────────────────────────────────────────────────────────┘
                               │
                               ▼
 ┌──────────────────────────────────────────────────────────────┐
-│  LAYER 2 — SKILLS  (the hands: how to execute reliably)        │
+│  CAMADA 2 — SKILLS  (as mãos: como executar com confiabilidade) │
 │                                                                │
-│   .agents/skills/quality-gate ...... the 6-stage pipeline      │
-│   .agents/skills/spec-first ........ the 6-element spec         │
+│   .agents/skills/quality-gate ...... o pipeline de 6 estágios  │
+│   .agents/skills/spec-first ........ a spec de 6 elementos       │
 │   .agents/skills/code-standards .... refactor-or-register       │
-│   .agents/skills/security-check .... secrets & data audit       │
-│   .agents/skills/subagent-orchestration .. delegation          │
-│   .agents/skills/handoff ........... multi-agent state machine  │
-│   plans/ ........................... the execution contracts    │
+│   .agents/skills/security-check .... auditoria de segredos/dados│
+│   .agents/skills/subagent-orchestration .. delegação            │
+│   .agents/skills/handoff ........... máquina de estados multi-IA │
+│   plans/ ........................... os contratos de execução   │
 └──────────────────────────────────────────────────────────────┘
                               │
                               ▼
 ┌──────────────────────────────────────────────────────────────┐
-│  LAYER 3 — DESIGN SYSTEM  (the face: how it looks & feels)     │
+│  CAMADA 3 — DESIGN SYSTEM  (o rosto: como parece e se sente)    │
 │                                                                │
-│   DESIGN.md.template .... semantic tokens, themes, WCAG, a11y   │
-│   44_frontend_checklist.md .. pre-delivery UI gate             │
+│   DESIGN.md.template .... tokens semânticos, temas, WCAG, a11y  │
+│   44_frontend_checklist.md .. gate de UI antes da entrega       │
 └──────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## How a task flows through the layers
+## Como uma tarefa flui pelas camadas
 
-1. **Intelligence** decides *what* and *in what order* (philosophy + config + rules).
-2. **Skills** enforce *how* it gets done safely (quality gate → spec → approval → build).
-3. **Design System** governs *how the result looks* (only for projects with a frontend).
+1. **Intelligence** decide *o quê* e *em que ordem* (filosofia + config + regras).
+2. **Skills** garantem *como* é feito com segurança (quality gate → spec → aprovação → build).
+3. **Design System** rege *como o resultado parece* (só para projetos com frontend).
 
-## Reading order for a brand-new agent
+## Ordem de leitura para um agente novo em folha
 
 1. `AGENTS.md`
 2. `sdd.config.md`
 3. `CODING_PHILOSOPHY.md`
-4. `sdd_summary/00_index.md` → the relevant domain doc
-5. The active plan in `plans/active/` (if any)
+4. `sdd_summary/00_index.md` → o doc de domínio relevante
+5. O plano ativo em `plans/active/` (se houver)

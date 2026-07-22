@@ -1,25 +1,25 @@
 ---
-name: Bug report
-about: Report something that isn't working as documented
-title: "fix: <short description>"
+name: Relato de bug
+about: Reporte algo que não está funcionando como documentado
+title: "fix: <descrição curta>"
 labels: bug
 ---
 
-## Symptom
-_What happened? What did you expect instead?_
+## Sintoma
+_O que aconteceu? O que você esperava em vez disso?_
 
-## Reproduction
-_Exact steps. Include commands and, if possible, a minimal repro._
+## Reprodução
+_Passos exatos. Inclua comandos e, se possível, uma reprodução mínima._
 1.
 2.
 3.
 
-## Environment
-- sdd-core version / commit:
-- AI provider & mode (`sdd.config.md`):
-- OS / stack:
+## Ambiente
+- Versão / commit do sdd-core:
+- Provedor de IA & modo (`sdd.config.md`):
+- SO / stack:
 
-## Evidence
-_Logs, screenshots, error output. Mask any secrets as `***`._
+## Evidência
+_Logs, screenshots, saída de erro. Mascare qualquer segredo como `***`._
 
-## Suspected cause (optional)
+## Causa suspeita (opcional)

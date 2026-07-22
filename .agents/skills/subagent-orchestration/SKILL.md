@@ -5,35 +5,40 @@ description: How to spawn and manage lightweight sub-agents for research, scanni
 
 # Skill: Sub-Agent Orchestration
 
-> Operational companion to `sdd_summary/00_subagent_delegation.md`.
-> Applies only when `subagent_enabled: true` in `sdd.config.md`.
+> Companheiro operacional de `sdd_summary/00_subagent_delegation.md`.
+> Aplica-se apenas quando `subagent_enabled: true` em `sdd.config.md`.
 
-## When to delegate
-Delegate work that is **token-heavy and low-creativity**, and where you only need the conclusion:
-- Multi-file codebase research ("where is X used?").
-- Security/quality audits against a checklist.
-- Formulaic post-task doc updates.
+## Quando delegar
+Delegue trabalho que é **pesado em tokens e de baixa criatividade**, e onde você só precisa
+da conclusão:
+- Pesquisa multi-arquivo na base de código ("onde X é usado?").
+- Auditorias de segurança/qualidade guiadas por checklist.
+- Atualizações formulaicas de docs pós-tarefa.
 
-Keep in the **main agent**: anything needing write access + full project context (i.e. implementation).
+Mantenha no **agente principal**: qualquer coisa que precise de acesso de escrita + contexto
+completo do projeto (ou seja, implementação).
 
-## Model tiers
+## Tiers de modelo
 
-| Task | Tier |
+| Tarefa | Tier |
 |------|------|
-| Quick file lookup | lightest |
-| Multi-file research | light |
-| Security audit | light |
-| Architecture planning | strong / inherit |
-| Implementation | main agent |
-| Doc updates | light |
+| Busca rápida de arquivo | mais leve |
+| Pesquisa multi-arquivo | leve |
+| Auditoria de segurança | leve |
+| Planejamento de arquitetura | forte / inherit |
+| Implementação | agente principal |
+| Atualizações de docs | leve |
 
-## How to write a good sub-agent brief
-1. **One closed question.** "List every file importing `authService`, as `file:line`." — not "look into auth."
-2. **Specify the return shape.** A list, a yes/no + evidence, a filled checklist. Not raw file dumps.
-3. **Read-only unless stated.** Sub-agents research; the main agent decides and writes.
-4. **Bounded scope.** Name the directories/globs to search so it doesn't wander.
+## Como escrever um bom briefing de sub-agente
+1. **Uma pergunta fechada.** "Liste todo arquivo que importa `authService`, como `arquivo:linha`."
+   — não "dê uma olhada em auth."
+2. **Especifique o formato de retorno.** Uma lista, um sim/não + evidência, um checklist preenchido.
+   Não despejos brutos de arquivos.
+3. **Somente leitura, salvo indicação contrária.** Sub-agentes pesquisam; o agente principal
+   decide e escreve.
+4. **Escopo limitado.** Nomeie os diretórios/globs a pesquisar para não vagar.
 
-## Anti-patterns
-- ❌ Delegating an open-ended task ("improve the code").
-- ❌ Asking a sub-agent to make product/design decisions.
-- ❌ Letting a sub-agent return 2,000 lines you then paste into main context.
+## Anti-padrões
+- ❌ Delegar uma tarefa aberta ("melhore o código").
+- ❌ Pedir a um sub-agente para tomar decisões de produto/design.
+- ❌ Deixar um sub-agente retornar 2.000 linhas que você depois cola no contexto principal.

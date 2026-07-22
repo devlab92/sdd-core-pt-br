@@ -1,31 +1,31 @@
-# Clarification: <feature name>
+# Clarificação: <nome da feature>
 
 <!--
-  Copy to plans/active/<feature>.clarification.md for large/ambiguous features.
-  Resolve ALL open questions here BEFORE writing the plan.
-  Purpose: prevent the AI from making decisions the human should make.
+  Copie para plans/active/<feature>.clarification.md para features grandes/ambíguas.
+  Resolva TODAS as perguntas em aberto aqui ANTES de escrever o plano.
+  Propósito: impedir que a IA tome decisões que o humano deveria tomar.
 -->
 
 **Status:** OPEN
-**Created:** YYYY-MM-DD
+**Criado em:** AAAA-MM-DD
 
 ---
 
-## Context
-_1–3 sentences: what we're trying to build and why now._
+## Contexto
+_1–3 frases: o que estamos tentando construir e por que agora._
 
-## Open questions
-_Only things a human should decide (product behavior, trade-offs, priorities, constraints)._
+## Perguntas em aberto
+_Só coisas que um humano deveria decidir (comportamento de produto, trade-offs, prioridades, restrições)._
 
-| # | Question | Options / notes | Answer |
+| # | Pergunta | Opções / notas | Resposta |
 |---|----------|-----------------|--------|
 | 1 |  |  |  |
 | 2 |  |  |  |
 | 3 |  |  |  |
 
-## Assumptions (to confirm)
-_State assumptions explicitly so they can be corrected._
+## Premissas (a confirmar)
+_Declare premissas explicitamente para que possam ser corrigidas._
 -
 
-## Resolution
-_When all questions are answered, set Status: RESOLVED and proceed to `<feature>.md` (the plan)._
+## Resolução
+_Quando todas as perguntas forem respondidas, defina Status: RESOLVED e siga para `<feature>.md` (o plano)._

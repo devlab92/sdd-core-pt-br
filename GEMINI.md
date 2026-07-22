@@ -1,13 +1,14 @@
 # GEMINI.md
 
-> **Entry point for Gemini / Google Antigravity / Gemini Code Assist.**
+> **Ponto de entrada para Gemini / Google Antigravity / Gemini Code Assist.**
 
-All rules live in the canonical [`AGENTS.md`](AGENTS.md). Read it fully at session start.
+Todas as regras vivem no arquivo canônico [`AGENTS.md`](AGENTS.md). Leia-o por completo no
+início da sessão.
 
-**Fast path:**
-1. Read [`AGENTS.md`](AGENTS.md) — canonical protocol.
-2. Read [`sdd.config.md`](sdd.config.md) — operating mode.
-3. Read [`CODING_PHILOSOPHY.md`](CODING_PHILOSOPHY.md) — the 4-layer thinking model.
-4. Load [`sdd_summary/00_index.md`](sdd_summary/00_index.md) before scanning code.
+**Caminho rápido:**
+1. Leia [`AGENTS.md`](AGENTS.md) — protocolo canônico.
+2. Leia [`sdd.config.md`](sdd.config.md) — modo de operação.
+3. Leia [`CODING_PHILOSOPHY.md`](CODING_PHILOSOPHY.md) — o modelo de pensamento de 4 camadas.
+4. Carregue [`sdd_summary/00_index.md`](sdd_summary/00_index.md) antes de varrer o código.
 
-Do not duplicate rules here — `AGENTS.md` is the single source of truth.
+Não duplique regras aqui — `AGENTS.md` é a fonte única de verdade.

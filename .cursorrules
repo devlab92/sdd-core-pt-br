@@ -1,18 +1,20 @@
-# Cursor IDE Rules
+# Regras do Cursor IDE
 
-This project uses the sdd-core framework. The canonical rules live in `AGENTS.md`.
+Este projeto usa o framework sdd-core. As regras canônicas vivem em `AGENTS.md`.
 
-Before any task:
-1. Read `AGENTS.md` — the single source of truth for all agent behavior.
-2. Read `sdd.config.md` — the operating mode (economy | balanced | full).
-3. Apply `CODING_PHILOSOPHY.md` — the mandatory 4-layer thinking model (Think → Structure → Scale → Research), in order.
-4. Load `sdd_summary/00_index.md` before scanning code.
+Antes de qualquer tarefa:
+1. Leia `AGENTS.md` — a fonte única de verdade sobre o comportamento de todo agente.
+2. Leia `sdd.config.md` — o modo de operação (economy | balanced | full).
+3. Aplique `CODING_PHILOSOPHY.md` — o modelo de pensamento obrigatório de 4 camadas
+   (Think → Structure → Scale → Research), em ordem.
+4. Carregue `sdd_summary/00_index.md` antes de varrer o código.
 
-Hard rules:
-- Never write production code before a plan in `plans/active/` is APPROVED.
-- Run the 6-stage Quality Gate (see `.agents/skills/quality-gate/SKILL.md`).
-- After every task, run the Post-Task Protocol (doc check + CHANGELOG + commit). Deploy needs human approval.
-- If reality contradicts the plan, STOP and report — never improvise.
+Regras rígidas:
+- Nunca escreva código de produção antes de um plano em `plans/active/` estar APPROVED.
+- Rode o Quality Gate de 6 estágios (veja `.agents/skills/quality-gate/SKILL.md`).
+- Após toda tarefa, rode o Protocolo Pós-Tarefa (checagem de docs + CHANGELOG + commit).
+  Deploy exige aprovação humana.
+- Se a realidade contradiz o plano, PARE e reporte — nunca improvise.
 
-For file-scoped rules, see `.cursor/rules/*.mdc`.
-Do not duplicate rules here — `AGENTS.md` is authoritative.
+Para regras com escopo por arquivo, veja `.cursor/rules/*.mdc`.
+Não duplique regras aqui — `AGENTS.md` é a autoridade.

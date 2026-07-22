@@ -1,60 +1,60 @@
-# Plan: <feature name>
+# Plano: <nome da feature>
 
 <!--
-  Copy this file to plans/active/<feature>.md and fill it in.
-  Lifecycle: DRAFT → APPROVED → IN_PROGRESS → DONE  (or ABANDONED)
-  Do NOT write production code until Status is APPROVED.
+  Copie este arquivo para plans/active/<feature>.md e preencha.
+  Ciclo de vida: DRAFT → APPROVED → IN_PROGRESS → DONE  (ou ABANDONED)
+  NÃO escreva código de produção até o Status ser APPROVED.
 -->
 
 **Status:** DRAFT
-**Owner:** <human>
-**Created:** YYYY-MM-DD
-**SemVer impact:** patch | minor | major
+**Owner:** <humano>
+**Criado em:** AAAA-MM-DD
+**Impacto de SemVer:** patch | minor | major
 
 ---
 
 ## 1. Outcomes
-_What "done" looks like, in observable/testable terms._
+_Como é o "pronto", em termos observáveis/testáveis._
 -
 
 ## 2. Scope
-**In:**
+**Dentro:**
 -
 
-**Out (explicitly):**
+**Fora (explicitamente):**
 -
 
 ## 3. Constraints
-_Tech, compatibility, time, non-negotiables._
+_Tecnologia, compatibilidade, tempo, inegociáveis._
 -
 
 ## 4. Decisions
-_Design choices + rejected alternatives + why (CODING_PHILOSOPHY L4)._
-| Decision | Chosen | Rejected alternative | Why |
+_Escolhas de design + alternativas rejeitadas + o porquê (CODING_PHILOSOPHY Camada 4)._
+| Decisão | Escolhida | Alternativa rejeitada | Por quê |
 |----------|--------|----------------------|-----|
 |  |  |  |  |
 
 ## 5. Tasks
-_Ordered, atomic. Tag each file [CREATE] / [MODIFY] / [DELETE]._
-_For [MODIFY], describe changes surgically — do not paste whole files._
+_Ordenadas, atômicas. Marque cada arquivo [CREATE] / [MODIFY] / [DELETE]._
+_Para [MODIFY], descreva as mudanças cirurgicamente — não cole arquivos inteiros._
 - [ ] 1.
 - [ ] 2.
 - [ ] 3.
 
 ## 6. Verification
-**Automated** (exact commands + expected output):
+**Automatizada** (comandos exatos + saída esperada):
 ```
-$ <command>
-# expected: <output>
+$ <comando>
+# esperado: <saída>
 ```
 **Manual:**
 - [ ]
 
 ---
 
-### "Dumbest AI" test (must pass before APPROVAL)
-- [ ] Exact commands with absolute paths
-- [ ] Exact names (files, branches, env vars, secrets)
-- [ ] Expected output for every verification step
-- [ ] Failure handling for every risky step
-- [ ] No "adjust as needed" / "check it's fine"
+### Teste "IA Mais Burra" (deve passar antes da APPROVAL)
+- [ ] Comandos exatos com caminhos absolutos
+- [ ] Nomes exatos (arquivos, branches, env vars, segredos)
+- [ ] Saída esperada para cada passo de verificação
+- [ ] Tratamento de falha para cada passo arriscado
+- [ ] Nada de "ajuste conforme necessário" / "verifique se está ok"

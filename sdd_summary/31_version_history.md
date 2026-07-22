@@ -1,29 +1,29 @@
-# 31_version_history.md — Version History & Commit Rules
+# 31_version_history.md — Histórico de Versões & Regras de Commit
 
-> The human-readable narrative of how the project evolved. Pairs with the machine-oriented
-> [`CHANGELOG.md`](../CHANGELOG.md) at the repo root.
+> A narrativa legível por humanos de como o projeto evoluiu. Faz par com o
+> [`CHANGELOG.md`](../CHANGELOG.md), orientado a máquina, na raiz do repositório.
 
 ---
 
-## Conventional Commits (required)
+## Conventional Commits (obrigatório)
 
-Format: `type(scope): subject`
+Formato: `type(scope): subject`
 
-| Type | Meaning | SemVer bump |
+| Tipo | Significado | Bump de SemVer |
 |------|---------|-------------|
-| `feat` | New feature | **MINOR** |
-| `fix` | Bug fix | **PATCH** |
-| `refactor` | Code change, no behavior change | PATCH |
-| `perf` | Performance improvement | PATCH |
-| `docs` | Documentation only | — |
-| `test` | Tests only | — |
-| `chore` | Tooling / deps / config | PATCH |
-| `ci` | CI/CD changes | — |
-| `build` | Build system | — |
+| `feat` | Nova feature | **MINOR** |
+| `fix` | Correção de bug | **PATCH** |
+| `refactor` | Mudança de código, sem mudança de comportamento | PATCH |
+| `perf` | Melhoria de performance | PATCH |
+| `docs` | Só documentação | — |
+| `test` | Só testes | — |
+| `chore` | Ferramental / deps / config | PATCH |
+| `ci` | Mudanças de CI/CD | — |
+| `build` | Sistema de build | — |
 
-**Breaking change:** add `!` after type (`feat!:`) or a `BREAKING CHANGE:` footer → **MAJOR**.
+**Breaking change:** adicione `!` após o tipo (`feat!:`) ou um rodapé `BREAKING CHANGE:` → **MAJOR**.
 
-Examples:
+Exemplos:
 ```
 feat(orders): add status filter to order listing
 fix(webhook): stop infinite loop on malformed payload
@@ -32,10 +32,10 @@ refactor!: rename authService.login → authService.authenticate
 
 ---
 
-## Release history
+## Histórico de releases
 
-> One row per released version. Newest at the top. Mirrors `CHANGELOG.md` headings.
+> Uma linha por versão lançada. Mais recente no topo. Espelha os títulos do `CHANGELOG.md`.
 
-| Version | Date | Highlights |
+| Versão | Data | Destaques |
 |---------|------|------------|
-| `0.1.0` | YYYY-MM-DD | Initial sdd-core installation |
+| `0.1.0` | AAAA-MM-DD | Instalação inicial do sdd-core |

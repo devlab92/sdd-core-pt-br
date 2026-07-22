@@ -1,59 +1,60 @@
-# 00_index.md — Master Documentation Index
+# 00_index.md — Índice Mestre da Documentação
 
-> **Load this file first, always.** It is the map of the project's knowledge base.
-> Then load **only** the specific domain doc you need. Never scan all docs blindly —
-> that is the fastest way to burn context (see Token Economy in `AGENTS.md`).
-
----
-
-## How to use this index
-
-1. Identify the domain your task touches (from the tables below).
-2. Load **only** that doc.
-3. If no doc exists for the domain, that's a signal: create one after the task
-   (see [`00_skill_documenting.md`](00_skill_documenting.md)).
+> **Carregue este arquivo primeiro, sempre.** É o mapa da base de conhecimento do projeto.
+> Depois carregue **somente** o doc de domínio específico que você precisa. Nunca varra
+> todos os docs às cegas — é a forma mais rápida de queimar contexto (veja Economia de
+> Tokens em `AGENTS.md`).
 
 ---
 
-## Protocol & meta docs (always relevant)
+## Como usar este índice
 
-| Doc | Purpose |
+1. Identifique o domínio que sua tarefa toca (nas tabelas abaixo).
+2. Carregue **somente** aquele doc.
+3. Se não existir doc para o domínio, isso é um sinal: crie um após a tarefa
+   (veja [`00_skill_documenting.md`](00_skill_documenting.md)).
+
+---
+
+## Docs de protocolo & meta (sempre relevantes)
+
+| Doc | Propósito |
 |-----|---------|
-| [`00_how_to_plan.md`](00_how_to_plan.md) | How to write plans, the clarification phase, the "dumbest AI" test, autonomous execution |
-| [`00_skill_documenting.md`](00_skill_documenting.md) | How to write and maintain feature docs |
-| [`00_subagent_delegation.md`](00_subagent_delegation.md) | When and how to delegate to sub-agents; context hygiene |
-| [`00_workflow_guide.md`](00_workflow_guide.md) | The 3-layer architecture: Intelligence → Skills → Design System |
+| [`00_how_to_plan.md`](00_how_to_plan.md) | Como escrever plans, a fase de clarificação, o teste "IA mais burra", execução autônoma |
+| [`00_skill_documenting.md`](00_skill_documenting.md) | Como escrever e manter docs de feature |
+| [`00_subagent_delegation.md`](00_subagent_delegation.md) | Quando e como delegar a sub-agentes; higiene de contexto |
+| [`00_workflow_guide.md`](00_workflow_guide.md) | A arquitetura de 3 camadas: Intelligence → Skills → Design System |
 
 ---
 
-## Living memory
+## Memória viva
 
-| Doc | Purpose |
+| Doc | Propósito |
 |-----|---------|
-| [`lessons_learned.md`](lessons_learned.md) | Patterns, anti-patterns, project quirks learned across sessions |
-| [`31_version_history.md`](31_version_history.md) | SemVer history + conventional commit rules |
-| [`40_further_tasks.md`](40_further_tasks.md) | Tech-debt register (Refactor-or-Register outputs) |
-| [`23_infra_troubleshooting.md`](23_infra_troubleshooting.md) | Incident log (Symptom → Cause → Fix → Prevention) |
-| [`44_frontend_checklist.md`](44_frontend_checklist.md) | Pre-delivery UI checklist |
+| [`lessons_learned.md`](lessons_learned.md) | Padrões, anti-padrões e peculiaridades do projeto aprendidos entre sessões |
+| [`31_version_history.md`](31_version_history.md) | Histórico de SemVer + regras de conventional commits |
+| [`40_further_tasks.md`](40_further_tasks.md) | Registro de débito técnico (saídas do Refactor-or-Register) |
+| [`23_infra_troubleshooting.md`](23_infra_troubleshooting.md) | Log de incidentes (Sintoma → Causa → Solução → Prevenção) |
+| [`44_frontend_checklist.md`](44_frontend_checklist.md) | Checklist de UI antes da entrega |
 
 ---
 
-## Feature / domain docs
+## Docs de feature / domínio
 
-> _Populated by `BOOTSTRAP_PROMPT.md` and grown as the project evolves._
-> One row per feature or module. Keep alphabetical.
+> _Populado pelo `BOOTSTRAP_PROMPT.md` e ampliado conforme o projeto evolui._
+> Uma linha por feature ou módulo. Mantenha em ordem alfabética.
 
-| Doc | Module / Feature | Key files |
+| Doc | Módulo / Feature | Arquivos-chave |
 |-----|------------------|-----------|
-| `<example>_auth.md` | Authentication | `src/auth/*` |
+| `<exemplo>_auth.md` | Autenticação | `src/auth/*` |
 | _…_ | _…_ | _…_ |
 
 ---
 
-## Naming convention
+## Convenção de nomes
 
-- `00_*` — protocol / meta (loaded often).
-- `2x_*` — operations / infra.
-- `3x_*` — history / versioning.
-- `4x_*` — tasks / checklists.
-- `<name>.md` — a specific feature or module.
+- `00_*` — protocolo / meta (carregado com frequência).
+- `2x_*` — operações / infra.
+- `3x_*` — histórico / versionamento.
+- `4x_*` — tarefas / checklists.
+- `<nome>.md` — uma feature ou módulo específico.

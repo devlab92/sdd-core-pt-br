@@ -1,11 +1,10 @@
-# CODEOWNERS — auto-assign reviewers by path.
-# Replace the handle below with the real GitHub username/team.
+# CODEOWNERS — atribui revisores automaticamente por caminho.
 
-# Default owner for everything:
-*                       @your-github-handle
+# Dono padrão para tudo:
+*                       @devlab92
 
-# The canonical rules deserve extra scrutiny:
-/AGENTS.md              @your-github-handle
-/CODING_PHILOSOPHY.md   @your-github-handle
-/.agents/               @your-github-handle
-/.github/workflows/     @your-github-handle
+# As regras canônicas merecem atenção extra:
+/AGENTS.md              @devlab92
+/CODING_PHILOSOPHY.md   @devlab92
+/.agents/               @devlab92
+/.github/workflows/     @devlab92

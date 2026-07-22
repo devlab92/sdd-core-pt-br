@@ -5,15 +5,16 @@ globs:
 alwaysApply: false
 ---
 
-# Scoped rule (example)
+# Regra com escopo (exemplo)
 
-This file demonstrates Cursor's file-scoped rules (`.cursor/rules/*.mdc`). Scoped rules save
-tokens by loading only when a relevant file is in context, instead of on every request.
+Este arquivo demonstra as regras com escopo por arquivo do Cursor (`.cursor/rules/*.mdc`).
+Regras com escopo economizam tokens ao carregar somente quando um arquivo relevante está no
+contexto, em vez de em toda requisição.
 
-When editing files matched by `globs` above:
-- Follow `AGENTS.md` and `CODING_PHILOSOPHY.md` (the 4 layers).
-- Component library first, inline UI never (Layer 3).
-- Semantic `id` + BEM class on interactive elements.
+Ao editar arquivos que casam com o `globs` acima:
+- Siga `AGENTS.md` e `CODING_PHILOSOPHY.md` (as 4 camadas).
+- Biblioteca de componentes primeiro, UI inline nunca (Camada 3).
+- `id` semântico + classe BEM em elementos interativos.
 
-> Duplicate and adapt this file per domain (e.g. `api.mdc` for `src/api/**`,
-> `ui.mdc` for `src/components/**`). Keep each rule short and glob-scoped.
+> Duplique e adapte este arquivo por domínio (ex.: `api.mdc` para `src/api/**`,
+> `ui.mdc` para `src/components/**`). Mantenha cada regra curta e com escopo por glob.

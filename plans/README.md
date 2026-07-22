@@ -1,25 +1,25 @@
-# plans/ — Execution Contracts
+# plans/ — Contratos de Execução
 
-This directory holds the specs (plans) that make autonomous execution safe.
+Este diretório guarda as specs (plans) que tornam a execução autônoma segura.
 
 ```
 plans/
-├── active/     # DRAFT | APPROVED | IN_PROGRESS — the current work
-├── done/       # DONE | ABANDONED — safe to archive/delete
-├── _TEMPLATE.plan.md            # copy this to start a plan
-└── _TEMPLATE.clarification.md   # copy this first for large/ambiguous features
+├── active/     # DRAFT | APPROVED | IN_PROGRESS — o trabalho atual
+├── done/       # DONE | ABANDONED — seguro para arquivar/apagar
+├── _TEMPLATE.plan.md            # copie isto para iniciar um plano
+└── _TEMPLATE.clarification.md   # copie isto primeiro para features grandes/ambíguas
 ```
 
-## Lifecycle
+## Ciclo de vida
 ```
 DRAFT ──▶ APPROVED ──▶ IN_PROGRESS ──▶ DONE
   └────────────▶ ABANDONED
 ```
 
-## Rules
-- One plan = one objective.
-- No production code until Status is **APPROVED** (a hard stop).
-- For large/ambiguous features, resolve a `.clarification.md` **first**.
-- On completion, move the file from `active/` to `done/`.
+## Regras
+- Um plano = um objetivo.
+- Nenhum código de produção até o Status ser **APPROVED** (uma parada obrigatória).
+- Para features grandes/ambíguas, resolva um `.clarification.md` **primeiro**.
+- Ao concluir, mova o arquivo de `active/` para `done/`.
 
-See [`sdd_summary/00_how_to_plan.md`](../sdd_summary/00_how_to_plan.md) for the full protocol.
+Veja [`sdd_summary/00_how_to_plan.md`](../sdd_summary/00_how_to_plan.md) para o protocolo completo.

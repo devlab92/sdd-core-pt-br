@@ -1,21 +1,21 @@
 ---
-name: Feature request
-about: Propose an improvement to the framework
-title: "feat: <short description>"
+name: Solicitação de feature
+about: Proponha uma melhoria para o framework
+title: "feat: <descrição curta>"
 labels: enhancement
 ---
 
-## Problem
-_What limitation or pain point does this address?_
+## Problema
+_Qual limitação ou dor isto endereça?_
 
-## Proposed solution
-_What would you like to see? Which files would it touch?_
+## Solução proposta
+_O que você gostaria de ver? Quais arquivos seriam afetados?_
 
-## Alternatives considered
-_Other approaches and why they're worse (CODING_PHILOSOPHY Layer 4)._
+## Alternativas consideradas
+_Outras abordagens e por que são piores (CODING_PHILOSOPHY Camada 4)._
 
-## Scope
-- Files affected:
-- Breaking change? yes / no
+## Escopo
+- Arquivos afetados:
+- Breaking change? sim / não
 
-## Additional context
+## Contexto adicional

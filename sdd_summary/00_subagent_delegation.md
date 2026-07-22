@@ -1,51 +1,54 @@
-# 00_subagent_delegation.md — Sub-Agent Delegation & Context Hygiene
+# 00_subagent_delegation.md — Delegação a Sub-Agentes & Higiene de Contexto
 
-> Delegation keeps the main agent's context clean. Research, scanning, and auditing are
-> token-heavy and low-creativity — perfect for lightweight sub-agents. Implementation stays
-> in the main agent, which holds write access and full context.
+> A delegação mantém o contexto do agente principal limpo. Pesquisa, varredura e auditoria
+> são pesadas em tokens e de baixa criatividade — perfeitas para sub-agentes leves. A
+> implementação fica no agente principal, que detém acesso de escrita e contexto completo.
 
-Applies only when `subagent_enabled: true` in [`sdd.config.md`](../sdd.config.md).
+Aplica-se apenas quando `subagent_enabled: true` em [`sdd.config.md`](../sdd.config.md).
 
 ---
 
-## Delegation matrix
+## Matriz de delegação
 
-| Task type | Suggested model tier | Rationale |
+| Tipo de tarefa | Tier de modelo sugerido | Justificativa |
 |-----------|----------------------|-----------|
-| Quick file lookup | lightest / `flash_lite` | Minimal tokens, fast |
-| Codebase research (multi-file) | light / `flash` | Moderate context, isolated |
-| Security audit | light / `flash` | Checklist-driven, isolated |
-| Complex architecture planning | strong / `pro` / inherit | Needs full reasoning |
-| Code implementation | **main agent** | Needs write tools + full context |
-| Post-task doc updates | light / `flash` | Formulaic, low creativity |
+| Busca rápida de arquivo | mais leve / `flash_lite` | Tokens mínimos, rápido |
+| Pesquisa na base de código (multi-arquivo) | leve / `flash` | Contexto moderado, isolado |
+| Auditoria de segurança | leve / `flash` | Guiada por checklist, isolada |
+| Planejamento de arquitetura complexo | forte / `pro` / inherit | Precisa de raciocínio completo |
+| Implementação de código | **agente principal** | Precisa de ferramentas de escrita + contexto completo |
+| Atualizações de docs pós-tarefa | leve / `flash` | Formulaico, baixa criatividade |
 
-> Map the tiers to whatever your provider offers (Claude sub-agents, Gemini flash/pro,
-> local small/large models).
-
----
-
-## Delegation intensity by `token_mode`
-
-- **economy** — delegate aggressively; keep the main agent almost purely for writes.
-- **balanced** — delegate research + audit; plan and implement in main.
-- **full** — delegate only heavy research; the strong model does most of the thinking.
+> Mapeie os tiers para o que seu provedor oferecer (sub-agentes do Claude, flash/pro do
+> Gemini, modelos locais pequenos/grandes).
 
 ---
 
-## Context Hygiene — the "Smart Zone"
+## Intensidade de delegação por `token_mode`
 
-LLM quality degrades past ~60–80% of context capacity ("Lost in the Middle"). Defend the zone:
-
-1. **On-demand loading** — load [`00_index.md`](00_index.md) first, then only the relevant doc.
-2. **Terse output** — no filler, no re-pasting code, no process narrative.
-3. **Compact after long tasks** — summarize what matters, drop the rest.
-4. **Delegate heavy reads** — a sub-agent returns a conclusion, not 2,000 lines of files.
+- **economy** — delegue agressivamente; mantenha o agente principal quase só para escritas.
+- **balanced** — delegue pesquisa + auditoria; planeje e implemente no principal.
+- **full** — delegue só pesquisa pesada; o modelo forte faz a maior parte do raciocínio.
 
 ---
 
-## What a good delegation looks like
+## Higiene de Contexto — a "Zona Inteligente"
 
-- **Give the sub-agent a narrow, closed question** ("Which files import `authService`?
-  Return a file:line list.") — not an open-ended task.
-- **Ask for the conclusion, not the raw material.** The sub-agent reads; the main agent decides.
-- **Never delegate writes** that need full project context.
+A qualidade do LLM degrada após ~60–80% da capacidade de contexto ("Lost in the Middle").
+Defenda a zona:
+
+1. **Carregamento sob demanda** — carregue [`00_index.md`](00_index.md) primeiro, depois só
+   o doc relevante.
+2. **Saída enxuta** — sem enchimento, sem recolar código, sem narrativa de processo.
+3. **Compactar após tarefas longas** — resuma o que importa, descarte o resto.
+4. **Delegue leituras pesadas** — um sub-agente retorna uma conclusão, não 2.000 linhas de
+   arquivos.
+
+---
+
+## Como é uma boa delegação
+
+- **Dê ao sub-agente uma pergunta estreita e fechada** ("Quais arquivos importam
+  `authService`? Retorne uma lista arquivo:linha.") — não uma tarefa aberta.
+- **Peça a conclusão, não o material bruto.** O sub-agente lê; o agente principal decide.
+- **Nunca delegue escritas** que precisem de contexto completo do projeto.

@@ -1,69 +1,69 @@
-# 00_skill_documenting.md — Documentation Standard
+# 00_skill_documenting.md — Padrão de Documentação
 
-> How to write and maintain the feature docs that live in `sdd_summary/`.
-> Good docs are the difference between an AI that re-learns the codebase every session
-> and one that loads a 200-line summary and gets to work.
-
----
-
-## When to create a doc
-
-- A new feature/module is added → create `sdd_summary/<feature>.md`.
-- An existing doc's domain changed → **update it** (Post-Task Protocol forces this).
-- The index has no row for the area you just touched → add one.
-
-## When to update a doc — the forcing function
-
-At the end of **every** task, emit:
-
-> 📄 **`sdd_summary/` outdated?**
-> This task changed logic covered by `<doc_name>.md`.
-> Should I update the document now?
-
-This single prompt is what keeps documentation from rotting within two weeks.
+> Como escrever e manter os docs de feature que vivem em `sdd_summary/`.
+> Docs bons são a diferença entre uma IA que reaprende a base de código a cada sessão e uma
+> que carrega um resumo de 200 linhas e já parte para o trabalho.
 
 ---
 
-## Feature doc template
+## Quando criar um doc
+
+- Uma nova feature/módulo é adicionada → crie `sdd_summary/<feature>.md`.
+- O domínio de um doc existente mudou → **atualize-o** (o Protocolo Pós-Tarefa força isso).
+- O índice não tem linha para a área que você acabou de tocar → adicione uma.
+
+## Quando atualizar um doc — a forcing function
+
+Ao final de **toda** tarefa, emita:
+
+> 📄 **`sdd_summary/` desatualizado?**
+> Esta tarefa mudou lógica coberta por `<nome_doc>.md`.
+> Devo atualizar o documento agora?
+
+Este único prompt é o que impede a documentação de apodrecer em duas semanas.
+
+---
+
+## Template de doc de feature
 
 ```markdown
-# <feature>.md — <Human Name>
+# <feature>.md — <Nome Humano>
 
-> One-line purpose.
+> Propósito em uma linha.
 
-## Overview
-What this module does and why it exists. 2–4 sentences.
+## Visão geral
+O que este módulo faz e por que existe. 2–4 frases.
 
-## Layout map
-<ASCII diagram of the main flow or file relationships — optional but powerful>
+## Mapa de layout
+<Diagrama ASCII do fluxo principal ou das relações entre arquivos — opcional mas poderoso>
 
-## Key files
-| File | Responsibility |
+## Arquivos-chave
+| Arquivo | Responsabilidade |
 |------|----------------|
 | `src/x/y.ts` | ... |
 
-## Endpoints / public interface
-| Method / Export | Signature | Notes |
+## Endpoints / interface pública
+| Método / Export | Assinatura | Notas |
 |-----------------|-----------|-------|
 | `GET /api/...` | ... | ... |
 
-## Data / state
-Key entities, shapes, invariants.
+## Dados / estado
+Entidades-chave, formatos, invariantes.
 
-## Known issues / gotchas
+## Problemas conhecidos / pegadinhas
 - ...
 
-## Related docs
-- [[other_doc]]
+## Docs relacionados
+- [[outro_doc]]
 ```
 
 ---
 
-## Rules
+## Regras
 
-- **Terse and factual.** No marketing prose. Tables over paragraphs.
-- **Reference, don't paste.** Point to `file:line`; never copy code into a doc.
-- **One doc = one domain.** Split when a doc exceeds ~200 lines.
-- **Keep the index in sync.** Every doc has a row in [`00_index.md`](00_index.md).
-- **ASCII layout maps** for anything with a non-obvious flow.
-- Documentation language follows `doc_language` in [`sdd.config.md`](../sdd.config.md).
+- **Enxuto e factual.** Sem prosa de marketing. Tabelas em vez de parágrafos.
+- **Referencie, não cole.** Aponte para `arquivo:linha`; nunca copie código para um doc.
+- **Um doc = um domínio.** Divida quando um doc ultrapassar ~200 linhas.
+- **Mantenha o índice sincronizado.** Todo doc tem uma linha em [`00_index.md`](00_index.md).
+- **Mapas de layout em ASCII** para qualquer coisa com fluxo não-óbvio.
+- O idioma da documentação segue `doc_language` em [`sdd.config.md`](../sdd.config.md).
